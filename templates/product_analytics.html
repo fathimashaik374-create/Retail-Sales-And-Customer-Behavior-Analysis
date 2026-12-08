@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+{% block title %}Product Analytics{% endblock %}
+{% block page_heading %}Product &amp; Category Performance{% endblock %}
+{% block page_subheading %}Top-selling &amp; low-performing SKUs, category demand curves &amp; product benchmarking{% endblock %}
+
+{% block content %}
+{% include "partials/filter_bar.html" %}
+
+<!-- Summary KPIs -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="kpi-card h-100">
+      <div class="kpi-label">Active Products</div>
+      <div id="paTotalProd" class="kpi-value font-mono">0</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="kpi-card h-100">
+      <div class="kpi-label">Avg Revenue / Product</div>
+      <div id="paAvgRev" class="kpi-value font-mono">$0.00</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="kpi-card h-100">
+      <div class="kpi-label">Top Performer</div>
+      <div id="paTopName" class="fw-bold mt-1" style="font-size:0.95rem;">-</div>
+      <small id="paTopRev" class="text-success font-mono fw-semibold"></small>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="kpi-card h-100">
+      <div class="kpi-label">Lowest Performer</div>
+      <div id="paLowName" class="fw-bold mt-1" style="font-size:0.95rem;">-</div>
+      <small id="paLowRev" class="text-warning font-mono fw-semibold"></small>
+    </div>
+  </div>
+</div>
+
+<!-- Top Selling vs Low Performing -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-6">
+    <div class="analytics-card p-3 h-100">
+      <h6 class="fw-bold mb-1">Top 10 Selling Products (Revenue)</h6>
+      <small class="text-muted-custom d-block mb-2">Highest revenue-generating SKUs</small>
+      <div id="chartTopProductsRev" class="chart-box"></div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="analytics-card p-3 h-100">
+      <h6 class="fw-bold mb-1">Low-Performing Products (Bottom 10)</h6>
+      <small class="text-muted-custom d-block mb-2">Candidates for bundling, promotion, or repricing</small>
+      <div id="chartLowProducts" class="chart-box"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Category Demand Trend + Pareto Revenue -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-7">
+    <div class="analytics-card p-3 h-100">
+      <h6 class="fw-bold mb-1">Product Demand Analysis (Monthly Units Sold by Category)</h6>
+      <small class="text-muted-custom d-block mb-2">Track seasonal demand velocity across categories</small>
+      <div id="chartCategoryDemand" class="chart-box"></div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="analytics-card p-3 h-100">
+      <h6 class="fw-bold mb-1">Product Category Analysis</h6>
+      <small class="text-muted-custom d-block mb-2">Revenue vs Units Sold across categories</small>
+      <div id="chartCategoryBubble" class="chart-box"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Product Performance Comparison -->
+<div class="analytics-card p-3 mb-4">
+  <div class="row align-items-center g-2 mb-3">
+    <div class="col-md-6">
+      <h6 class="fw-bold mb-0">Product Performance Comparison</h6>
+      <small class="text-muted-custom">Hold Ctrl/Cmd to select 2 to 5 products to benchmark side-by-side</small>
+    </div>
+    <div class="col-md-6 d-flex gap-2 justify-content-md-end">
+      <select id="compareProductsSelect" class="form-select form-select-sm" multiple size="3" style="max-width:340px;"></select>
+      <button id="compareProductsBtn" class="btn btn-sm btn-gradient align-self-center px-3" type="button">Compare</button>
+    </div>
+  </div>
+  <div id="chartProductComparison" class="chart-box"></div>
+</div>
+
+<!-- Full Product Catalog Performance Table -->
+<div class="analytics-card p-3">
+  <h6 class="fw-bold mb-2">Complete Product Performance Matrix</h6>
+  <div class="table-responsive" style="max-height:380px;">
+    <table class="table table-striped table-hover searchable-table">
+      <thead>
+        <tr>
+          <th>Product ID</th>
+          <th>Product Name</th>
+          <th>Category</th>
+          <th class="text-end">Avg Price</th>
+          <th class="text-end">Units Sold</th>
+          <th class="text-end">Orders</th>
+          <th class="text-end">Avg Disc</th>
+          <th class="text-end">Revenue</th>
+          <th class="text-end">Share %</th>
+        </tr>
+      </thead>
+      <tbody id="allProductsBody"></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let lastProductData = null;
+
+async function loadProductAnalytics() {
+  const sel = document.getElementById("compareProductsSelect");
+  const selectedIds = sel ? Array.from(sel.selectedOptions).map((o) => o.value).slice(0, 5) : [];
+  const qs = RetailFilters.getQueryString({ compare_ids: selectedIds.join(",") });
+  const res = await fetch("/api/products?" + qs);
+  const data = await res.json();
+  lastProductData = data;
+  renderProductAnalytics(data);
+}
+
+function renderProductAnalytics(data) {
+  const s = data.summary || {};
+  document.getElementById("paTotalProd").textContent = formatNumber(s.total_products);
+  document.getElementById("paAvgRev").textContent = formatCurrency(s.avg_product_revenue);
+  document.getElementById("paTopName").textContent = s.top_product_name || "-";
+  document.getElementById("paTopRev").textContent = s.top_product_revenue ? formatCurrency(s.top_product_revenue) : "";
+  document.getElementById("paLowName").textContent = s.lowest_product_name || "-";
+  document.getElementById("paLowRev").textContent = s.lowest_product_revenue ? formatCurrency(s.lowest_product_revenue) : "";
+
+  const topR = [...(data.top_by_revenue || [])].reverse();
+  renderPlotlyChart(
+    "chartTopProductsRev",
+    [
+      {
+        x: topR.map((p) => p.revenue),
+        y: topR.map((p) => p.product_name.slice(0, 26)),
+        type: "bar",
+        orientation: "h",
+        marker: { color: "#2563eb" },
+      },
+    ],
+    { margin: { t: 10, r: 20, b: 36, l: 170 }, showlegend: false, xaxis: { title: "Revenue ($)" } }
+  );
+
+  const lowP = [...(data.low_performing || [])];
+  renderPlotlyChart(
+    "chartLowProducts",
+    [
+      {
+        x: lowP.map((p) => p.revenue),
+        y: lowP.map((p) => p.product_name.slice(0, 26)),
+        type: "bar",
+        orientation: "h",
+        marker: { color: "#f59e0b" },
+      },
+    ],
+    { margin: { t: 10, r: 20, b: 36, l: 170 }, showlegend: false, xaxis: { title: "Revenue ($)" } }
+  );
+
+  // Demand Trend by Category
+  const dt = data.demand_trend || [];
+  const cats = [...new Set(dt.map((r) => r.category))];
+  const demandTraces = cats.map((cat, idx) => {
+    const sub = dt.filter((r) => r.category === cat);
+    return {
+      x: sub.map((r) => r.month),
+      y: sub.map((r) => r.quantity),
+      name: cat,
+      type: "scatter",
+      mode: "lines+markers",
+      line: { color: CHART_PALETTE[idx % CHART_PALETTE.length], width: 2.2 },
+    };
+  });
+  renderPlotlyChart("chartCategoryDemand", demandTraces, { yaxis: { title: "Units Sold" } });
+
+  // Category Analysis
+  const ca = data.category_analysis || [];
+  renderPlotlyChart(
+    "chartCategoryBubble",
+    [
+      {
+        x: ca.map((c) => c.quantity),
+        y: ca.map((c) => c.revenue),
+        text: ca.map((c) => c.category),
+        mode: "markers+text",
+        textposition: "top center",
+        type: "scatter",
+        marker: {
+          size: ca.map((c) => Math.max(16, Math.min(48, c.product_count * 5))),
+          color: CHART_PALETTE,
+        },
+      },
+    ],
+    { showlegend: false, xaxis: { title: "Units Sold" }, yaxis: { title: "Revenue ($)" } }
+  );
+
+  // Populate comparison select if empty
+  const sel = document.getElementById("compareProductsSelect");
+  const allP = data.all_products || [];
+  const currentSelected = Array.from(sel.selectedOptions).map((o) => o.value);
+  if (allP.length && sel.options.length === 0) {
+    sel.innerHTML = allP
+      .map((p) => `<option value="${p.product_id}">${p.product_name} (${p.category})</option>`)
+      .join("");
+    (data.comparison || []).forEach((cp) => {
+      const opt = Array.from(sel.options).find((o) => o.value === cp.product_id);
+      if (opt) opt.selected = true;
+    });
+  } else if (currentSelected.length) {
+    currentSelected.forEach((v) => {
+      const opt = Array.from(sel.options).find((o) => o.value === v);
+      if (opt) opt.selected = true;
+    });
+  }
+
+  // Product Comparison Grouped Bar
+  const comp = data.comparison || [];
+  renderPlotlyChart(
+    "chartProductComparison",
+    [
+      {
+        x: comp.map((p) => p.product_name.slice(0, 24)),
+        y: comp.map((p) => p.revenue),
+        name: "Revenue ($)",
+        type: "bar",
+        marker: { color: "#2563eb" },
+      },
+      {
+        x: comp.map((p) => p.product_name.slice(0, 24)),
+        y: comp.map((p) => p.quantity),
+        name: "Units Sold",
+        type: "bar",
+        yaxis: "y2",
+        marker: { color: "#7c3aed" },
+      },
+    ],
+    {
+      barmode: "group",
+      yaxis: { title: "Revenue ($)" },
+      yaxis2: { title: "Units Sold", overlaying: "y", side: "right", showgrid: false },
+    }
+  );
+
+  // Table
+  document.getElementById("allProductsBody").innerHTML = allP.length
+    ? allP
+        .map(
+          (p) => `
+      <tr>
+        <td class="font-mono">${p.product_id}</td>
+        <td class="fw-semibold">${p.product_name}</td>
+        <td><span class="badge badge-soft-purple rounded-pill">${p.category}</span></td>
+        <td class="text-end font-mono">${formatCurrency(p.avg_price)}</td>
+        <td class="text-end font-mono">${formatNumber(p.quantity)}</td>
+        <td class="text-end font-mono">${formatNumber(p.orders)}</td>
+        <td class="text-end font-mono">${p.avg_discount_pct}%</td>
+        <td class="text-end font-mono fw-bold">${formatCurrency(p.revenue)}</td>
+        <td class="text-end font-mono">${p.revenue_share_pct}%</td>
+      </tr>`
+        )
+        .join("")
+    : '<tr><td colspan="9" class="text-center py-4 text-muted-custom">No products found.</td></tr>';
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  document.getElementById("compareProductsBtn").addEventListener("click", loadProductAnalytics);
+  RetailFilters.init(loadProductAnalytics);
+  window.addEventListener("retail:themeChanged", () => {
+    if (lastProductData) renderProductAnalytics(lastProductData);
+  });
+});
+</script>
+{% endblock %}

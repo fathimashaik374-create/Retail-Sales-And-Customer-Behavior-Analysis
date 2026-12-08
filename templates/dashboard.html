@@ -1,0 +1,327 @@
+{% extends "base.html" %}
+{% block title %}Main Dashboard{% endblock %}
+{% block page_heading %}Executive Retail Dashboard{% endblock %}
+{% block page_subheading %}Real-time KPIs, revenue trends, category mix &amp; top products{% endblock %}
+
+{% block content %}
+{% include "partials/filter_bar.html" %}
+
+<!-- 6 KPI Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="kpi-card h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="kpi-label">Total Revenue</div>
+          <div id="kpiRevenue" class="kpi-value font-mono">$0.00</div>
+        </div>
+        <div class="kpi-icon"><i class="bi bi-currency-dollar"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="kpi-card h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="kpi-label">Total Orders</div>
+          <div id="kpiOrders" class="kpi-value font-mono">0</div>
+        </div>
+        <div class="kpi-icon"><i class="bi bi-bag-check-fill"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="kpi-card h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="kpi-label">Total Customers</div>
+          <div id="kpiCustomers" class="kpi-value font-mono">0</div>
+        </div>
+        <div class="kpi-icon"><i class="bi bi-people-fill"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="kpi-card h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="kpi-label">Total Products</div>
+          <div id="kpiProducts" class="kpi-value font-mono">0</div>
+        </div>
+        <div class="kpi-icon"><i class="bi bi-box-seam-fill"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="kpi-card h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="kpi-label">Avg Order Value</div>
+          <div id="kpiAOV" class="kpi-value font-mono">$0.00</div>
+        </div>
+        <div class="kpi-icon"><i class="bi bi-receipt-cutoff"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="kpi-card h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="kpi-label">Quantity Sold</div>
+          <div id="kpiQty" class="kpi-value font-mono">0</div>
+        </div>
+        <div class="kpi-icon"><i class="bi bi-layers-fill"></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Row 1 Charts: Monthly Sales Trend + Category Sales -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-8">
+    <div class="analytics-card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div>
+          <h6 class="fw-bold mb-0">Monthly Sales &amp; Revenue Trend</h6>
+          <small class="text-muted-custom">Monthly revenue trajectory alongside order volume</small>
+        </div>
+        <span class="badge badge-soft-blue rounded-pill px-3 py-1">Time Series</span>
+      </div>
+      <div id="chartMonthlyTrend" class="chart-box"></div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="analytics-card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div>
+          <h6 class="fw-bold mb-0">Category-Wise Sales</h6>
+          <small class="text-muted-custom">Revenue contribution by product category</small>
+        </div>
+        <span class="badge badge-soft-purple rounded-pill px-3 py-1">Mix</span>
+      </div>
+      <div id="chartCategoryDonut" class="chart-box"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Row 2 Charts: Top 10 Products + Regional & Payment Performance -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-7">
+    <div class="analytics-card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div>
+          <h6 class="fw-bold mb-0">Top 10 Selling Products</h6>
+          <small class="text-muted-custom">Ranked by total net revenue generated</small>
+        </div>
+        <span class="badge badge-soft-green rounded-pill px-3 py-1">Top 10</span>
+      </div>
+      <div id="chartTop10Products" class="chart-box" style="min-height:360px;"></div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="analytics-card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div>
+          <h6 class="fw-bold mb-0">Region &amp; Payment Performance</h6>
+          <small class="text-muted-custom">Revenue distribution across regions</small>
+        </div>
+        <span class="badge badge-soft-amber rounded-pill px-3 py-1">Channels</span>
+      </div>
+      <div id="chartRegionPerf" class="chart-box" style="min-height:175px;"></div>
+      <div id="chartPaymentPerf" class="chart-box" style="min-height:175px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Orders Table -->
+<div class="analytics-card p-3">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h6 class="fw-bold mb-0">Recent Orders</h6>
+      <small class="text-muted-custom">Latest 15 orders matching your active filters</small>
+    </div>
+    <input type="text" id="recentOrdersSearch" class="form-control form-control-sm" style="max-width:250px;" placeholder="Filter recent orders..." />
+  </div>
+  <div class="table-responsive">
+    <table class="table table-striped table-hover searchable-table" id="recentOrdersTable">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Order Date</th>
+          <th>Customer</th>
+          <th>Category</th>
+          <th>Region</th>
+          <th>Payment</th>
+          <th class="text-end">Qty</th>
+          <th class="text-end">Total Amount</th>
+        </tr>
+      </thead>
+      <tbody id="recentOrdersBody">
+        <tr><td colspan="8" class="text-center py-4 text-muted-custom">Loading dashboard data...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let lastDashboardData = null;
+
+async function loadDashboard() {
+  const qs = RetailFilters.getQueryString();
+  try {
+    const res = await fetch("/api/dashboard?" + qs);
+    const data = await res.json();
+    lastDashboardData = data;
+    renderDashboard(data);
+  } catch (err) {
+    console.error("Dashboard load error:", err);
+  }
+}
+
+function renderDashboard(data) {
+  const k = data.kpis || {};
+  document.getElementById("kpiRevenue").textContent = formatCurrency(k.total_revenue);
+  document.getElementById("kpiOrders").textContent = formatNumber(k.total_orders);
+  document.getElementById("kpiCustomers").textContent = formatNumber(k.total_customers);
+  document.getElementById("kpiProducts").textContent = formatNumber(k.total_products);
+  document.getElementById("kpiAOV").textContent = formatCurrency(k.avg_order_value);
+  document.getElementById("kpiQty").textContent = formatNumber(k.total_quantity);
+
+  // 1. Monthly Trend (Revenue Area + Orders Line)
+  const mt = data.monthly_trend || [];
+  renderPlotlyChart(
+    "chartMonthlyTrend",
+    [
+      {
+        x: mt.map((d) => d.month),
+        y: mt.map((d) => d.revenue),
+        name: "Revenue ($)",
+        type: "scatter",
+        mode: "lines+markers",
+        fill: "tozeroy",
+        fillcolor: "rgba(37, 99, 235, 0.14)",
+        line: { color: "#2563eb", width: 3 },
+      },
+      {
+        x: mt.map((d) => d.month),
+        y: mt.map((d) => d.orders),
+        name: "Orders",
+        type: "bar",
+        yaxis: "y2",
+        marker: { color: "rgba(124, 58, 237, 0.35)" },
+      },
+    ],
+    {
+      yaxis: { title: "Revenue ($)" },
+      yaxis2: { title: "Orders", overlaying: "y", side: "right", showgrid: false },
+    }
+  );
+
+  // 2. Category Donut
+  const cats = data.category_sales || [];
+  renderPlotlyChart(
+    "chartCategoryDonut",
+    [
+      {
+        labels: cats.map((c) => c.category),
+        values: cats.map((c) => c.revenue),
+        type: "pie",
+        hole: 0.56,
+        marker: { colors: CHART_PALETTE },
+        textinfo: "percent",
+        hovertemplate: "%{label}<br>Revenue: $%{value:,.2f}<br>Share: %{percent}<extra></extra>",
+      },
+    ],
+    { margin: { t: 10, r: 10, b: 36, l: 10 }, showlegend: true }
+  );
+
+  // 3. Top 10 Products Horizontal Bar
+  const topP = [...(data.top_products || [])].reverse();
+  renderPlotlyChart(
+    "chartTop10Products",
+    [
+      {
+        x: topP.map((p) => p.revenue),
+        y: topP.map((p) => p.product_name.length > 28 ? p.product_name.slice(0, 26) + "..." : p.product_name),
+        type: "bar",
+        orientation: "h",
+        marker: {
+          color: topP.map((_, i) => (i >= topP.length - 3 ? "#7c3aed" : "#2563eb")),
+        },
+        hovertemplate: "%{y}<br>Revenue: $%{x:,.2f}<extra></extra>",
+      },
+    ],
+    { margin: { t: 10, r: 20, b: 38, l: 175 }, xaxis: { title: "Revenue ($)" } }
+  );
+
+  // 4. Region Bar & Payment Bar
+  const regs = data.region_sales || [];
+  renderPlotlyChart(
+    "chartRegionPerf",
+    [
+      {
+        x: regs.map((r) => r.region),
+        y: regs.map((r) => r.revenue),
+        type: "bar",
+        marker: { color: "#2563eb" },
+        name: "Region Revenue",
+      },
+    ],
+    { margin: { t: 16, r: 12, b: 30, l: 54 }, height: 175, showlegend: false }
+  );
+
+  const pays = data.payment_sales || [];
+  renderPlotlyChart(
+    "chartPaymentPerf",
+    [
+      {
+        x: pays.map((p) => p.payment_method),
+        y: pays.map((p) => p.revenue),
+        type: "bar",
+        marker: { color: "#7c3aed" },
+        name: "Payment Revenue",
+      },
+    ],
+    { margin: { t: 16, r: 12, b: 42, l: 54 }, height: 175, showlegend: false }
+  );
+
+  // 5. Recent Orders Table
+  const tbody = document.getElementById("recentOrdersBody");
+  const rows = data.recent_orders || [];
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted-custom">No orders match your selected filters.</td></tr>';
+  } else {
+    tbody.innerHTML = rows
+      .map(
+        (r) => `
+      <tr>
+        <td class="font-mono fw-semibold">${r.order_id}</td>
+        <td>${r.order_date}</td>
+        <td><span class="fw-semibold">${r.customer_name}</span> <small class="text-muted-custom">(${r.customer_id})</small></td>
+        <td><span class="badge badge-soft-purple rounded-pill">${r.category}</span></td>
+        <td>${r.region}</td>
+        <td><span class="badge badge-soft-blue rounded-pill">${r.payment_method}</span></td>
+        <td class="text-end font-mono">${r.quantity}</td>
+        <td class="text-end font-mono fw-bold">${formatCurrency(r.total_amount)}</td>
+      </tr>`
+      )
+      .join("");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  RetailFilters.init(loadDashboard);
+  document.getElementById("recentOrdersSearch").addEventListener("input", function () {
+    const q = this.value.trim().toLowerCase();
+    document.querySelectorAll("#recentOrdersBody tr").forEach((tr) => {
+      tr.style.display = !q || tr.innerText.toLowerCase().includes(q) ? "" : "none";
+    });
+  });
+  window.addEventListener("retail:themeChanged", () => {
+    if (lastDashboardData) renderDashboard(lastDashboardData);
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% block title %}Sales Forecasting (ML){% endblock %}
+{% block page_heading %}Predictive Sales Forecasting{% endblock %}
+{% block page_subheading %}Scikit-learn Ridge regression with Fourier seasonal harmonics &amp; 95% confidence bands{% endblock %}
+
+{% block content %}
+{% include "partials/filter_bar.html" %}
+
+<!-- Horizon Selector -->
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div class="d-flex align-items-center gap-2">
+    <label class="fw-semibold small mb-0" for="forecastHorizon">Forecast Horizon:</label>
+    <select id="forecastHorizon" class="form-select form-select-sm" style="width:160px;">
+      <option value="3">Next 3 Months</option>
+      <option value="6" selected>Next 6 Months</option>
+      <option value="12">Next 12 Months</option>
+    </select>
+  </div>
+  <small class="text-muted-custom">Model retrains dynamically on filtered historical monthly revenue from MySQL.</small>
+</div>
+
+<!-- Evaluation & Forecast KPIs -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="kpi-card h-100">
+      <div class="kpi-label">Total Predicted Revenue</div>
+      <div id="fcTotalPred" class="kpi-value font-mono text-success">$0.00</div>
+      <small id="fcAvgMonthly" class="text-muted-custom"></small>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="kpi-card h-100">
+      <div class="kpi-label">Projected Growth vs Hist Avg</div>
+      <div id="fcProjGrowth" class="kpi-value font-mono">0%</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="kpi-card h-100">
+      <div class="kpi-label">Model R&sup2; Score</div>
+      <div id="fcR2" class="kpi-value font-mono">0.000</div>
+      <small id="fcMape" class="text-muted-custom"></small>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="kpi-card h-100">
+      <div class="kpi-label">MAE / RMSE</div>
+      <div id="fcErrors" class="kpi-value font-mono" style="font-size:1.15rem;">-</div>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive Plotly Forecast Chart -->
+<div class="analytics-card p-3 mb-4">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <div>
+      <h6 class="fw-bold mb-0">Interactive Sales Forecast vs Historical Actuals</h6>
+      <small class="text-muted-custom">Includes in-sample model fit and 95% confidence interval envelope</small>
+    </div>
+    <span class="badge badge-soft-green rounded-pill px-3 py-1">Scikit-Learn Forecast</span>
+  </div>
+  <div id="chartSalesForecast" class="chart-box" style="min-height:390px;"></div>
+</div>
+
+<!-- Forecast Table + Matplotlib Diagnostic Chart -->
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="analytics-card p-3 h-100">
+      <h6 class="fw-bold mb-2">Monthly Predicted Sales Schedule</h6>
+      <div class="table-responsive">
+        <table class="table table-striped table-sm">
+          <thead>
+            <tr>
+              <th>Forecast Month</th>
+              <th class="text-end">Lower 95%</th>
+              <th class="text-end">Predicted Sales</th>
+              <th class="text-end">Upper 95%</th>
+            </tr>
+          </thead>
+          <tbody id="forecastTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="analytics-card p-3 h-100">
+      <h6 class="fw-bold mb-2">Matplotlib Diagnostic Forecast Plot</h6>
+      <div class="text-center">
+        <img id="matplotlibForecastImg" src="" alt="Matplotlib Forecast Chart" class="img-fluid rounded-3 border d-none" />
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let lastForecastData = null;
+
+async function loadForecast() {
+  const horizon = document.getElementById("forecastHorizon").value || 6;
+  const qs = RetailFilters.getQueryString({ horizon });
+  const res = await fetch("/api/ml/forecast?" + qs);
+  const data = await res.json();
+  lastForecastData = data;
+  renderForecast(data);
+}
+
+function renderForecast(data) {
+  if (data.error) {
+    showToast(data.error, "warning");
+    return;
+  }
+  const m = data.metrics || {};
+  document.getElementById("fcTotalPred").textContent = formatCurrency(m.total_predicted_revenue);
+  document.getElementById("fcAvgMonthly").textContent = "Avg/mo: " + formatCurrency(m.avg_monthly_forecast);
+  const pg = Number(m.projected_growth_pct || 0);
+  document.getElementById("fcProjGrowth").textContent = (pg >= 0 ? "+" : "") + pg.toFixed(2) + "%";
+  document.getElementById("fcR2").textContent = Number(m.r2_score || 0).toFixed(4);
+  document.getElementById("fcMape").textContent = `MAPE: ${m.mape_pct || 0}% (${m.months_trained || 0} mos)`;
+  document.getElementById("fcErrors").textContent = `${formatCurrency(m.mae)} / ${formatCurrency(m.rmse)}`;
+
+  const hist = data.historical || [];
+  const fut = data.forecast || [];
+
+  const bridgeX = hist.length && fut.length ? [hist[hist.length - 1].month, ...fut.map((f) => f.month)] : fut.map((f) => f.month);
+  const bridgeY = hist.length && fut.length ? [hist[hist.length - 1].actual_revenue, ...fut.map((f) => f.predicted_revenue)] : fut.map((f) => f.predicted_revenue);
+
+  renderPlotlyChart(
+    "chartSalesForecast",
+    [
+      {
+        x: fut.map((f) => f.month),
+        y: fut.map((f) => f.upper_bound),
+        type: "scatter",
+        mode: "lines",
+        line: { width: 0 },
+        showlegend: false,
+        hoverinfo: "skip",
+      },
+      {
+        x: fut.map((f) => f.month),
+        y: fut.map((f) => f.lower_bound),
+        type: "scatter",
+        mode: "lines",
+        fill: "tonexty",
+        fillcolor: "rgba(16, 185, 129, 0.16)",
+        line: { width: 0 },
+        name: "95% Confidence Band",
+      },
+      {
+        x: hist.map((h) => h.month),
+        y: hist.map((h) => h.actual_revenue),
+        name: "Historical Actuals",
+        type: "scatter",
+        mode: "lines+markers",
+        line: { color: "#2563eb", width: 3 },
+      },
+      {
+        x: hist.map((h) => h.month),
+        y: hist.map((h) => h.fitted_revenue),
+        name: "In-Sample Model Fit",
+        type: "scatter",
+        mode: "lines",
+        line: { color: "#7c3aed", width: 2, dash: "dot" },
+      },
+      {
+        x: bridgeX,
+        y: bridgeY,
+        name: "Predicted Sales",
+        type: "scatter",
+        mode: "lines+markers",
+        line: { color: "#10b981", width: 3 },
+        marker: { symbol: "diamond", size: 8 },
+      },
+    ],
+    { yaxis: { title: "Monthly Revenue ($)" } }
+  );
+
+  document.getElementById("forecastTableBody").innerHTML = fut
+    .map(
+      (f) => `
+    <tr>
+      <td class="font-mono fw-semibold">${f.month}</td>
+      <td class="text-end font-mono text-muted-custom">${formatCurrency(f.lower_bound)}</td>
+      <td class="text-end font-mono fw-bold text-success">${formatCurrency(f.predicted_revenue)}</td>
+      <td class="text-end font-mono text-muted-custom">${formatCurrency(f.upper_bound)}</td>
+    </tr>`
+    )
+    .join("");
+
+  if (m.matplotlib_chart_url) {
+    const img = document.getElementById("matplotlibForecastImg");
+    img.src = m.matplotlib_chart_url + "?t=" + Date.now();
+    img.classList.remove("d-none");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  document.getElementById("forecastHorizon").addEventListener("change", loadForecast);
+  RetailFilters.init(loadForecast);
+  window.addEventListener("retail:themeChanged", () => {
+    if (lastForecastData) renderForecast(lastForecastData);
+  });
+});
+</script>
+{% endblock %}

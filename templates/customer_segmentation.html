@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block title %}Customer Segmentation (ML){% endblock %}
+{% block page_heading %}K-Means Customer Segmentation{% endblock %}
+{% block page_subheading %}Unsupervised Scikit-learn clustering on RFM features into High-Value, Regular, New &amp; At-Risk segments{% endblock %}
+
+{% block content %}
+{% include "partials/filter_bar.html" %}
+
+<!-- ML Metrics Strip -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="kpi-card h-100">
+      <div class="kpi-label">Clusters (K)</div>
+      <div id="mlClustersK" class="kpi-value font-mono">4</div>
+      <small class="text-muted-custom">StandardScaler + KMeans</small>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="kpi-card h-100">
+      <div class="kpi-label">Silhouette Score</div>
+      <div id="mlSilhouette" class="kpi-value font-mono text-primary">0.000</div>
+      <small class="text-muted-custom">Cluster separation quality</small>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="kpi-card h-100">
+      <div class="kpi-label">Customers Clustered</div>
+      <div id="mlTotalCust" class="kpi-value font-mono">0</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="kpi-card h-100">
+      <div class="kpi-label">Within-Cluster Inertia</div>
+      <div id="mlInertia" class="kpi-value font-mono">0.0</div>
+    </div>
+  </div>
+</div>
+
+<!-- Segment Summary Cards -->
+<div id="segmentCardsRow" class="row g-3 mb-4"></div>
+
+<!-- Interactive Scatter + Elbow Curve -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-8">
+    <div class="analytics-card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div>
+          <h6 class="fw-bold mb-0">Customer Cluster Visualization (Recency vs Monetary Spend)</h6>
+          <small class="text-muted-custom">Bubble size reflects order frequency; hover for customer details</small>
+        </div>
+        <span class="badge badge-soft-purple rounded-pill px-3 py-1">K-Means</span>
+      </div>
+      <div id="chartClusterScatter" class="chart-box" style="min-height:370px;"></div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="analytics-card p-3 h-100">
+      <h6 class="fw-bold mb-1">Elbow Method Inertia Curve</h6>
+      <small class="text-muted-custom d-block mb-2">Validating optimal cluster count K=4</small>
+      <div id="chartElbowCurve" class="chart-box" style="min-height:180px;"></div>
+      <h6 class="fw-bold mt-3 mb-1">Segment Revenue Share</h6>
+      <div id="chartSegShare" class="chart-box" style="min-height:180px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Segmented Customers Table -->
+<div class="analytics-card p-3">
+  <h6 class="fw-bold mb-2">Segmented Customer Directory</h6>
+  <div class="table-responsive" style="max-height:380px;">
+    <table class="table table-striped table-hover searchable-table">
+      <thead>
+        <tr>
+          <th>Customer ID</th>
+          <th>Name</th>
+          <th>City</th>
+          <th class="text-end">Recency (Days)</th>
+          <th class="text-end">Frequency</th>
+          <th class="text-end">Monetary ($)</th>
+          <th>K-Means Segment</th>
+        </tr>
+      </thead>
+      <tbody id="segCustomersBody"></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let lastSegData = null;
+
+async function loadSegmentation() {
+  const qs = RetailFilters.getQueryString();
+  const res = await fetch("/api/ml/segmentation?" + qs);
+  const data = await res.json();
+  lastSegData = data;
+  renderSegmentation(data);
+}
+
+function renderSegmentation(data) {
+  if (data.error) {
+    document.getElementById("segmentCardsRow").innerHTML = `<div class="col-12"><div class="alert alert-warning">${data.error}</div></div>`;
+    return;
+  }
+
+  const m = data.metrics || {};
+  document.getElementById("mlClustersK").textContent = m.n_clusters || 4;
+  document.getElementById("mlSilhouette").textContent = Number(m.silhouette_score || 0).toFixed(4);
+  document.getElementById("mlTotalCust").textContent = formatNumber(m.total_customers);
+  document.getElementById("mlInertia").textContent = Number(m.inertia || 0).toFixed(1);
+
+  const summary = data.segments_summary || [];
+  document.getElementById("segmentCardsRow").innerHTML = summary
+    .map(
+      (s) => `
+    <div class="col-md-6 col-xl-3">
+      <div class="analytics-card p-3 h-100" style="border-top:4px solid ${s.color};">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="fw-bold">${s.segment}</span>
+          <span class="badge rounded-pill text-white" style="background:${s.color};">${s.customers} (${s.share_pct}%)</span>
+        </div>
+        <div class="small text-muted-custom mb-2">
+          Avg Recency: <strong class="font-mono">${s.avg_recency}d</strong> &bull;
+          Avg Freq: <strong class="font-mono">${s.avg_frequency}</strong><br />
+          Avg Spend: <strong class="font-mono">${formatCurrency(s.avg_monetary)}</strong> &bull;
+          Rev Share: <strong class="font-mono">${s.revenue_share_pct}%</strong>
+        </div>
+        <div class="small p-2 rounded-2" style="background:var(--bg-surface-alt);">
+          <i class="bi bi-lightbulb-fill text-warning me-1"></i>${s.recommendation}
+        </div>
+      </div>
+    </div>`
+    )
+    .join("");
+
+  // Cluster Scatter Plot
+  const customers = data.customers || [];
+  const segNames = [...new Set(customers.map((c) => c.segment_label))];
+  const scatterTraces = segNames.map((seg) => {
+    const sub = customers.filter((c) => c.segment_label === seg);
+    return {
+      x: sub.map((c) => c.recency),
+      y: sub.map((c) => c.monetary),
+      text: sub.map((c) => `${c.customer_name} (${c.customer_id})<br>Orders: ${c.frequency}<br>Spend: ${formatCurrency(c.monetary)}`),
+      name: seg,
+      mode: "markers",
+      type: "scatter",
+      marker: {
+        size: sub.map((c) => Math.max(8, Math.min(26, c.frequency * 2.8))),
+        color: sub[0] ? sub[0].segment_color : "#2563eb",
+        opacity: 0.85,
+        line: { width: 1, color: "#ffffff" },
+      },
+      hovertemplate: "%{text}<br>Recency: %{x} days<extra></extra>",
+    };
+  });
+  renderPlotlyChart("chartClusterScatter", scatterTraces, {
+    xaxis: { title: "Recency (Days Since Last Purchase)" },
+    yaxis: { title: "Monetary Total Spend ($)" },
+  });
+
+  // Elbow Curve
+  const elbow = data.elbow_curve || [];
+  renderPlotlyChart(
+    "chartElbowCurve",
+    [
+      {
+        x: elbow.map((e) => e.k),
+        y: elbow.map((e) => e.inertia),
+        type: "scatter",
+        mode: "lines+markers",
+        line: { color: "#7c3aed", width: 2.5 },
+      },
+    ],
+    { margin: { t: 12, r: 12, b: 36, l: 50 }, height: 185, showlegend: false, xaxis: { title: "K", dtick: 1 }, yaxis: { title: "Inertia" } }
+  );
+
+  // Segment Revenue Share
+  renderPlotlyChart(
+    "chartSegShare",
+    [
+      {
+        labels: summary.map((s) => s.segment),
+        values: summary.map((s) => s.total_revenue),
+        type: "pie",
+        hole: 0.5,
+        marker: { colors: summary.map((s) => s.color) },
+      },
+    ],
+    { margin: { t: 8, r: 8, b: 28, l: 8 }, height: 185, showlegend: false }
+  );
+
+  // Table
+  document.getElementById("segCustomersBody").innerHTML = customers
+    .map(
+      (c) => `
+    <tr>
+      <td class="font-mono">${c.customer_id}</td>
+      <td class="fw-semibold">${c.customer_name}</td>
+      <td>${c.city}</td>
+      <td class="text-end font-mono">${c.recency}</td>
+      <td class="text-end font-mono">${c.frequency}</td>
+      <td class="text-end font-mono fw-semibold">${formatCurrency(c.monetary)}</td>
+      <td><span class="badge rounded-pill text-white" style="background:${c.segment_color};">${c.segment_label}</span></td>
+    </tr>`
+    )
+    .join("");
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  RetailFilters.init(loadSegmentation);
+  window.addEventListener("retail:themeChanged", () => {
+    if (lastSegData) renderSegmentation(lastSegData);
+  });
+});
+</script>
+{% endblock %}

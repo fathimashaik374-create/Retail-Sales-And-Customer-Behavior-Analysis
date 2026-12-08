@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+{% block title %}Data Cleaning{% endblock %}
+{% block page_heading %}Automated Data Cleaning &amp; Quality Studio{% endblock %}
+{% block page_subheading %}Missing value handling, deduplication, anomaly detection, date standardization &amp; before/after quality report{% endblock %}
+
+{% block content %}
+<!-- Action Banner -->
+<div class="analytics-card p-3 mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <h6 class="fw-bold mb-1">Data Cleaning Pipeline Controls</h6>
+      <small id="cleaningSourceStatus" class="text-muted-custom">
+        {% if last_uploaded_name %}
+          Queued file from upload: <strong class="text-primary">{{ last_uploaded_name }}</strong>
+        {% else %}
+          No file uploaded yet — upload on <a href="{{ url_for('data_upload') }}">Data Upload</a> or run on our sample messy dataset.
+        {% endif %}
+      </small>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      {% if last_uploaded_name %}
+      <button id="runUploadedCleanBtn" class="btn btn-gradient btn-sm px-3" type="button">
+        <i class="bi bi-magic me-1"></i>Clean Uploaded File
+      </button>
+      {% endif %}
+      <button id="runSampleCleanBtn" class="btn btn-outline-primary btn-sm px-3" type="button">
+        <i class="bi bi-lightning-charge-fill me-1"></i>Load &amp; Clean Sample Messy Dataset
+      </button>
+      <a id="downloadCsvBtn" href="#" class="btn btn-outline-success btn-sm d-none">
+        <i class="bi bi-filetype-csv me-1"></i>Download Cleaned CSV
+      </a>
+      <a id="downloadXlsxBtn" href="#" class="btn btn-outline-success btn-sm d-none">
+        <i class="bi bi-file-earmark-excel me-1"></i>Download Cleaned XLSX
+      </a>
+      <button id="importMysqlBtn" class="btn btn-primary btn-sm d-none" type="button">
+        <i class="bi bi-database-fill-add me-1"></i>Import Cleaned Data into MySQL
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Results Container -->
+<div id="cleaningResultsSection" class="d-none">
+  <!-- Before vs After KPIs -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+      <div class="kpi-card h-100">
+        <div class="kpi-label">Quality Score (Before &rarr; After)</div>
+        <div id="dcQualityScore" class="kpi-value font-mono">-</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="kpi-card h-100">
+        <div class="kpi-label">Rows (Before &rarr; After)</div>
+        <div id="dcRowCounts" class="kpi-value font-mono">-</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="kpi-card h-100">
+        <div class="kpi-label">Anomalies Detected</div>
+        <div id="dcIssuesBefore" class="kpi-value font-mono text-warning">0</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="kpi-card h-100">
+        <div class="kpi-label">Remaining Issues</div>
+        <div id="dcIssuesAfter" class="kpi-value font-mono text-success">0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quality Chart + Audit Log -->
+  <div class="row g-3 mb-4">
+    <div class="col-lg-7">
+      <div class="analytics-card p-3 h-100">
+        <h6 class="fw-bold mb-1">Data Quality Report: Before vs After Cleaning</h6>
+        <small class="text-muted-custom d-block mb-2">Comparison of missing values, duplicates, negative quantities, invalid prices &amp; date errors</small>
+        <div id="chartQualityCompare" class="chart-box"></div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="analytics-card p-3 h-100">
+        <h6 class="fw-bold mb-2">Cleaning Transformation Audit Log</h6>
+        <ul id="cleaningAuditLog" class="list-group list-group-flush small"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Column Validation Summary + Cleaned Data Preview -->
+  <div class="row g-3">
+    <div class="col-lg-5">
+      <div class="analytics-card p-3 h-100">
+        <h6 class="fw-bold mb-2">Column Schema &amp; Missing Values Summary</h6>
+        <div class="table-responsive" style="max-height:340px;">
+          <table class="table table-sm table-striped">
+            <thead>
+              <tr>
+                <th>Column</th>
+                <th>Type</th>
+                <th class="text-end">Null Before</th>
+                <th class="text-end">Null After</th>
+              </tr>
+            </thead>
+            <tbody id="dcColumnSummaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="analytics-card p-3 h-100">
+        <h6 class="fw-bold mb-2">Cleaned &amp; Validated Dataset Preview (First 100 Rows)</h6>
+        <div class="table-responsive" style="max-height:340px;">
+          <table class="table table-sm table-striped searchable-table">
+            <thead id="dcPreviewHead"></thead>
+            <tbody id="dcPreviewBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="cleaningEmptyPrompt" class="analytics-card p-5 text-center">
+  <i class="bi bi-shield-check text-primary" style="font-size:3rem;"></i>
+  <h5 class="fw-bold mt-3">Ready to Clean &amp; Validate Retail Data</h5>
+  <p class="text-muted-custom mx-auto" style="max-width:560px;">
+    Click <strong>Load &amp; Clean Sample Messy Dataset</strong> above to see automated detection of missing values,
+    duplicate rows, negative quantities, invalid prices, mixed date formats, and Total Amount recalculation — or upload your own CSV/Excel file first.
+  </p>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let lastCleaningResult = null;
+
+async function runCleaning(useSampleDirty) {
+  try {
+    const res = await fetch("/api/clean/run", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ use_sample_dirty: useSampleDirty }),
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) {
+      showToast(data.error || "Data cleaning failed.", "danger");
+      return;
+    }
+    lastCleaningResult = data;
+    renderCleaningReport(data);
+    showToast("Data cleaning completed successfully!", "success");
+  } catch (err) {
+    showToast("Request failed: " + err, "danger");
+  }
+}
+
+function renderCleaningReport(data) {
+  document.getElementById("cleaningEmptyPrompt").classList.add("d-none");
+  document.getElementById("cleaningResultsSection").classList.remove("d-none");
+
+  const b = data.before || {};
+  const a = data.after || {};
+  document.getElementById("dcQualityScore").textContent = `${b.quality_score}% → ${a.quality_score}%`;
+  document.getElementById("dcRowCounts").textContent = `${b.rows} → ${a.rows}`;
+  document.getElementById("dcIssuesBefore").textContent = formatNumber(b.total_issues);
+  document.getElementById("dcIssuesAfter").textContent = formatNumber(a.total_issues);
+
+  const csvBtn = document.getElementById("downloadCsvBtn");
+  const xlsxBtn = document.getElementById("downloadXlsxBtn");
+  const impBtn = document.getElementById("importMysqlBtn");
+  csvBtn.href = "/download/cleaned/" + encodeURIComponent(data.cleaned_csv_filename);
+  xlsxBtn.href = "/download/cleaned/" + encodeURIComponent(data.cleaned_xlsx_filename);
+  csvBtn.classList.remove("d-none");
+  xlsxBtn.classList.remove("d-none");
+  impBtn.classList.remove("d-none");
+
+  const categories = [
+    "Missing Values",
+    "Duplicates",
+    "Negative Qty",
+    "Invalid Prices",
+    "Bad/Mixed Dates",
+    "Total Mismatch",
+  ];
+  const beforeVals = [
+    b.missing_values || 0,
+    (b.duplicate_rows || 0) + (b.duplicate_order_items || 0),
+    b.negative_quantities || 0,
+    b.invalid_prices || 0,
+    (b.invalid_dates || 0) + (b.non_standard_date_formats || 0),
+    b.total_amount_mismatches || 0,
+  ];
+  const afterVals = [
+    a.missing_values || 0,
+    (a.duplicate_rows || 0) + (a.duplicate_order_items || 0),
+    a.negative_quantities || 0,
+    a.invalid_prices || 0,
+    a.invalid_dates || 0,
+    a.total_amount_mismatches || 0,
+  ];
+
+  renderPlotlyChart(
+    "chartQualityCompare",
+    [
+      { x: categories, y: beforeVals, name: "Before Cleaning", type: "bar", marker: { color: "#ef4444" } },
+      { x: categories, y: afterVals, name: "After Cleaning", type: "bar", marker: { color: "#10b981" } },
+    ],
+    { barmode: "group", yaxis: { title: "Issue Count" } }
+  );
+
+  // Audit Log
+  const logEl = document.getElementById("cleaningAuditLog");
+  const logs = data.audit_log || [];
+  logEl.innerHTML = logs.length
+    ? logs.map((msg) => `<li class="list-group-item bg-transparent px-0 py-2"><i class="bi bi-check-circle-fill text-success me-2"></i>${msg}</li>`).join("")
+    : '<li class="list-group-item bg-transparent px-0">Dataset was already clean!</li>';
+
+  // Column Summary
+  document.getElementById("dcColumnSummaryBody").innerHTML = (data.column_summary || [])
+    .map(
+      (c) => `
+    <tr>
+      <td class="fw-semibold">${c.column}</td>
+      <td class="font-mono small">${c.dtype}</td>
+      <td class="text-end font-mono ${c.missing_before > 0 ? 'text-danger fw-bold' : ''}">${c.missing_before}</td>
+      <td class="text-end font-mono text-success fw-bold">${c.missing_after}</td>
+    </tr>`
+    )
+    .join("");
+
+  // Cleaned Preview
+  const cols = data.columns || [];
+  document.getElementById("dcPreviewHead").innerHTML = "<tr>" + cols.map((c) => `<th>${c}</th>`).join("") + "</tr>";
+  document.getElementById("dcPreviewBody").innerHTML = (data.preview_rows || [])
+    .map((r) => "<tr>" + cols.map((c) => `<td>${r[c] !== undefined ? r[c] : ""}</td>`).join("") + "</tr>")
+    .join("");
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const upBtn = document.getElementById("runUploadedCleanBtn");
+  if (upBtn) upBtn.addEventListener("click", () => runCleaning(false));
+  document.getElementById("runSampleCleanBtn").addEventListener("click", () => runCleaning(true));
+
+  document.getElementById("importMysqlBtn").addEventListener("click", async function () {
+    const res = await fetch("/api/clean/import-db", { method: "POST" });
+    const data = await res.json();
+    if (!res.ok || data.error) {
+      showToast(data.error || "Import failed", "danger");
+    } else {
+      const st = data.stats;
+      showToast(`Imported to MySQL: ${st.orders_upserted} orders, ${st.items_upserted} line items!`, "success");
+    }
+  });
+
+  window.addEventListener("retail:themeChanged", () => {
+    if (lastCleaningResult) renderCleaningReport(lastCleaningResult);
+  });
+});
+</script>
+{% endblock %}

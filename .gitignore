@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+venv/
+.venv/
+
+# Environment & Secrets
+.env
+
+# Runtime uploads & temporary files
+datasets/uploads/*
+!datasets/uploads/.gitkeep
+reports/*.csv
+reports/*.pdf
+reports/cleaned/*.csv
+reports/cleaned/*.xlsx
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Data Upload{% endblock %}
+{% block page_heading %}Retail Dataset Upload{% endblock %}
+{% block page_subheading %}Upload CSV or Excel (.xlsx / .xls) retail transaction datasets for inspection &amp; cleaning{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="analytics-card p-4 h-100">
+      <h5 class="fw-bold mb-2">Upload Transaction File</h5>
+      <p class="text-muted-custom small mb-3">
+        Supported formats: <code>.csv</code>, <code>.xlsx</code>, <code>.xls</code>. Recommended columns include
+        <code>Order ID</code>, <code>Order Date</code>, <code>Customer ID</code>, <code>Product ID</code>,
+        <code>Quantity</code>, <code>Unit Price</code>, <code>Discount</code>, <code>Region</code>, <code>Payment Method</code>.
+      </p>
+
+      <div id="dropzone" class="upload-dropzone mb-3">
+        <i class="bi bi-cloud-arrow-up-fill text-primary" style="font-size:2.6rem;"></i>
+        <h6 class="fw-bold mt-2 mb-1">Drag &amp; drop your file here</h6>
+        <p class="text-muted-custom small mb-3">or click below to browse from your computer</p>
+        <input type="file" id="datasetFileInput" accept=".csv,.xlsx,.xls" class="d-none" />
+        <button type="button" class="btn btn-gradient btn-sm px-4" onclick="document.getElementById('datasetFileInput').click();">
+          <i class="bi bi-folder2-open me-1"></i>Choose CSV / Excel File
+        </button>
+      </div>
+
+      <div id="uploadStatusBox" class="d-none alert alert-success rounded-3 small"></div>
+
+      <div class="d-grid gap-2 mt-3">
+        <a id="goToCleaningBtn" href="{{ url_for('data_cleaning') }}" class="btn btn-outline-primary">
+          <i class="bi bi-magic me-2"></i>Proceed to Data Cleaning Pipeline
+        </a>
+        <a href="{{ url_for('download_dataset_file', filename='sample_dirty_retail_data.csv') }}" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-download me-1"></i>Download Sample Messy CSV (For Testing)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="analytics-card p-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h5 class="fw-bold mb-0">Raw Dataset Preview</h5>
+          <small id="uploadPreviewMeta" class="text-muted-custom">Upload a file to inspect raw columns and first 50 rows</small>
+        </div>
+      </div>
+
+      <div class="table-responsive" style="max-height:430px;">
+        <table class="table table-sm table-striped searchable-table">
+          <thead id="uploadPreviewHead"></thead>
+          <tbody id="uploadPreviewBody">
+            <tr><td class="text-center py-5 text-muted-custom">No file uploaded yet in this session.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function uploadSelectedFile(file) {
+  if (!file) return;
+  const statusBox = document.getElementById("uploadStatusBox");
+  statusBox.className = "alert alert-info rounded-3 small";
+  statusBox.textContent = `Uploading "${file.name}"...`;
+  statusBox.classList.remove("d-none");
+
+  const formData = new FormData();
+  formData.append("file", file);
+
+  try {
+    const res = await fetch("/api/upload", { method: "POST", body: formData });
+    const data = await res.json();
+    if (!res.ok || data.error) {
+      statusBox.className = "alert alert-danger rounded-3 small";
+      statusBox.textContent = data.error || "Upload failed.";
+      return;
+    }
+
+    statusBox.className = "alert alert-success rounded-3 small";
+    statusBox.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i>Uploaded <strong>${data.filename}</strong> (${formatNumber(data.rows)} rows, ${data.columns.length} columns). Ready for Data Cleaning!`;
+    document.getElementById("uploadPreviewMeta").textContent = `${data.filename} — Showing first ${data.preview.length} of ${data.rows} rows`;
+
+    const thead = document.getElementById("uploadPreviewHead");
+    const tbody = document.getElementById("uploadPreviewBody");
+    thead.innerHTML = "<tr>" + data.columns.map((c) => `<th>${c}</th>`).join("") + "</tr>";
+    tbody.innerHTML = data.preview
+      .map((row) => "<tr>" + data.columns.map((c) => `<td>${row[c] !== undefined ? row[c] : ""}</td>`).join("") + "</tr>")
+      .join("");
+    showToast("Dataset uploaded successfully!", "success");
+  } catch (err) {
+    statusBox.className = "alert alert-danger rounded-3 small";
+    statusBox.textContent = "Network error during upload: " + err;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const input = document.getElementById("datasetFileInput");
+  const dropzone = document.getElementById("dropzone");
+
+  input.addEventListener("change", () => {
+    if (input.files.length) uploadSelectedFile(input.files[0]);
+  });
+
+  dropzone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropzone.classList.add("dragover");
+  });
+  dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+  dropzone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropzone.classList.remove("dragover");
+    if (e.dataTransfer.files.length) uploadSelectedFile(e.dataTransfer.files[0]);
+  });
+});
+</script>
+{% endblock %}

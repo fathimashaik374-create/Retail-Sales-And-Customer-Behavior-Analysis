@@ -1,0 +1,187 @@
+Order ID,Order Date,Customer ID,Customer Name,Email,City,Registration Date,Product ID,Product Name,Category,Quantity,Unit Price,Discount,Total Amount,Region,Payment Method
+ORD-10859,2026-11-09,CUST-1038,Ananya Bhat,ananya.bhat1038@retailmail.com,Chandigarh,2025-12-13,PROD-107,Ergonomic Wireless Mouse,Electronics,2,44.99,0.1,80.98,North,UPI
+ORD-10607,2026-07-21,CUST-1169,Krishna Agarwal,krishna.agarwal1169@retailmail.com,New Delhi,2025-05-08,PROD-206,Leather Crossbody Tote Bag,Fashion & Apparel,1,115.0,0.05,109.25,North,Credit Card
+ORD-10263,2026-01-15,CUST-1211,Maya Saxena,maya.saxena1211@retailmail.com,Indore,2025-10-08,PROD-201,Classic Denim Jacket,Fashion & Apparel,1,69.99,0.15,59.49,Central,Digital Wallet
+ORD-10386,2026-03-30,CUST-1219,,meera.das1219@retailmail.com,Raipur,2025-07-01,PROD-307,Insulated Vacuum Flask 1L,Home & Kitchen,4,26.99,0.0,107.96,Central,Credit Card
+ORD-10096,2025-09-08,CUST-1194,Arjun Das,arjun.das1194@retailmail.com,Patna,2025-08-20,PROD-106,Mechanical Gaming Keyboard,Electronics,1,94.99,0.0,94.99,East,Debit Card
+ORD-10390,2026-04-03,CUST-1100,Ira Chopra,ira.chopra1100@retailmail.com,Nagpur,2025-07-31,PROD-504,Insulated Sports Hydration Bottle,Sports & Fitness,-3,21.99,0.0,21.99,Central,UPI
+ORD-10448,2026-04-25,CUST-1064,Nandini Sen,nandini.sen1064@retailmail.com,Raipur,2025-09-07,PROD-404,Organic Argan Hair Oil,Beauty & Personal Care,1,22.99,0.0,22.99,Central,Debit Card
+ORD-10344,2026-03-05,CUST-1002,Kiara Patel,kiara.patel1002@retailmail.com,Jaipur,2025-01-06,PROD-205,Merino Wool Crew Sweater,Fashion & Apparel,4,74.99,0.0,299.96,,Credit Card
+ORD-10472,2026-05-07,CUST-1127,Ananya Das,ananya.das1127@retailmail.com,Raipur,2026-03-15,PROD-306,LED Desk Lamp with Dimmer,Home & Kitchen,1,34.99,0.2,27.99,East,Debit Card
+ORD-10463,2026-05-02,CUST-1086,Sneha Singh,sneha.singh1086@retailmail.com,Bengaluru,2025-09-30,PROD-205,Merino Wool Crew Sweater,Fashion & Apparel,1,-45.0,0.1,67.49,South,Debit Card
+ORD-10614,2026-07-24,CUST-1084,Pari Malhotra,pari.malhotra1084@retailmail.com,Bengaluru,2026-01-03,PROD-605,Desk Organizer Bamboo Caddy,Books & Stationery,1,31.99,0.0,31.99,South,Debit Card
+ORD-10435,2026-04-21,CUST-1023,Nandini Menon,nandini.menon1023@retailmail.com,New Delhi,2025-09-02,PROD-205,Merino Wool Crew Sweater,Fashion & Apparel,1,74.99,0.1,67.49,North,
+ORD-10413,15/03/2025,CUST-1181,Ayaan Reddy,ayaan.reddy1181@retailmail.com,Chennai,2025-06-17,PROD-601,Data Science & Analytics Handbook,Books & Stationery,2,45.0,0.0,90.0,South,Debit Card
+ORD-10808,2026-10-26,CUST-1173,Pari Das,pari.das1173@retailmail.com,Ahmedabad,2026-01-16,PROD-203,Running Sneakers AirFlex,Fashion & Apparel,1,89.99,0.1,80.99,West,Debit Card
+ORD-10005,2025-02-28,CUST-1088,,neha.bose1088@retailmail.com,Patna,2025-01-05,PROD-504,Insulated Sports Hydration Bottle,Sports & Fitness,1,21.99,0.1,19.79,West,Net Banking
+ORD-10119,2025-10-02,CUST-1213,Neha Sharma,neha.sharma1213@retailmail.com,Chennai,2025-09-16,PROD-603,Fountain Pen Executive Gift Set,Books & Stationery,2,52.0,0.05,98.8,South,Credit Card
+ORD-10928,2026-11-26,CUST-1010,Pooja Bose,pooja.bose1010@retailmail.com,New Delhi,2026-11-11,PROD-501,Anti-Slip TPE Yoga Mat,Sports & Fitness,1,35.99,15%,35.99,North,Credit Card
+ORD-10028,2025-04-26,CUST-1067,Arjun Desai,arjun.desai1067@retailmail.com,Pune,2025-04-19,PROD-606,Ergonomic Laptop Stand Riser,Books & Stationery,2,41.99,0.0,83.98,West,UPI
+ORD-10237,2025-12-31,CUST-1204,Priya Nair,priya.nair1204@retailmail.com,Kolkata,2025-01-16,PROD-101,Wireless Noise-Canceling Headphones,Electronics,2,149.99,0.0,299.98,East,UPI
+ORD-10053,2025-06-16,CUST-1176,Pari Bose,pari.bose1176@retailmail.com,Lucknow,2025-06-07,PROD-403,Ionic Salon Hair Dryer,Beauty & Personal Care,1,64.99,,61.74,North,Debit Card
+ORD-10740,2026-09-27,CUST-1053,Aarav Kulkarni,aarav.kulkarni1053@retailmail.com,Pune,2025-07-09,PROD-505,Digital Jump Rope Counter,  electronics  ,2,18.99,0.15,32.28,West,UPI
+ORD-10741,2026-09-27,CUST-1038,Ananya Bhat,ananya.bhat1038@retailmail.com,Chandigarh,2025-12-13,PROD-304,HEPA Smart Air Purifier,Home & Kitchen,2,174.99,0.1,314.98,North,Credit Card
+ORD-10560,2026-06-18,CUST-1146,Myra Menon,myra.menon1146@retailmail.com,Bhubaneswar,2026-02-12,PROD-301,Programmable Espresso Maker,Home & Kitchen,-1,189.99,0.05,180.49,East,UPI
+ORD-10611,2026-07-22,CUST-1163,Neha Menon,neha.menon1163@retailmail.com,Surat,2025-11-19,PROD-301,Programmable Espresso Maker,Home & Kitchen,2,189.99,0.05,360.98,West,Digital Wallet
+ORD-10075,2025-07-27,CUST-1066,Riya Chauhan,riya.chauhan1066@retailmail.com,Bhubaneswar,2025-04-20,PROD-404,Organic Argan Hair Oil,Beauty & Personal Care,2,22.99,0.0,45.98,North,Cash on Delivery
+ORD-10005,2025-02-28,CUST-1088,Neha Bose,neha.bose1088@retailmail.com,Patna,2025-01-05,PROD-506,Foam Muscle Recovery Roller,Sports & Fitness,2,29.99,0.25,44.98,,Net Banking
+ORD-10741,2026-09-27,CUST-1038,Ananya Bhat,ananya.bhat1038@retailmail.com,Chandigarh,2025-12-13,PROD-306,LED Desk Lamp with Dimmer,Home & Kitchen,2,34.99,0.05,66.48,North,Credit Card
+ORD-10126,2025-10-07,CUST-1122,Harsh Kulkarni,harsh.kulkarni1122@retailmail.com,Kolkata,2025-07-28,PROD-405,Electric Sonic Toothbrush,Beauty & Personal Care,3,58.99,0.1,159.27,East,Debit Card
+ORD-10576,2026-07-02,CUST-1011,Aarav Patel,aarav.patel1011@retailmail.com,Chennai,2025-06-27,PROD-402,Hydrating Hyaluronic Moisturizer,Beauty & Personal Care,3,28.99,0.05,82.62,North,Digital Wallet
+ORD-10296,2026-01-29,CUST-1213,,neha.sharma1213@retailmail.com,Chennai,2025-09-16,PROD-106,Mechanical Gaming Keyboard,Electronics,3,94.99,0.05,270.72,South,UPI
+ORD-10705,2026-09-09,CUST-1021,Rohan Iyer,rohan.iyer1021@retailmail.com,Surat,2025-02-06,PROD-602,Hardcover Dotted Bullet Journal,Books & Stationery,2,16.99,0.1,30.58,West,Credit Card
+ORD-10305,2026-02-03,CUST-1007,Reyansh Verma,reyansh.verma1007@retailmail.com,Patna,2026-01-14,PROD-504,Insulated Sports Hydration Bottle,Sports & Fitness,2,0.0,0.0,43.98,East,Credit Card
+ORD-10069,2025-07-18,CUST-1056,Navya Chauhan,navya.chauhan1056@retailmail.com,Nagpur,2025-01-17,PROD-108,27-Inch IPS Office Monitor,Electronics,2,289.99,0.05,550.98,Central,UPI
+ORD-10948,2026-11-29,CUST-1010,Pooja Bose,pooja.bose1010@retailmail.com,New Delhi,2026-11-11,PROD-501,Anti-Slip TPE Yoga Mat,Sports & Fitness,3,35.99,0.2,86.38,North,UPI
+ORD-10623,2026-07-27,CUST-1109,Ananya Verma,ananya.verma1109@retailmail.com,Surat,2025-01-28,PROD-108,27-Inch IPS Office Monitor,Electronics,1,289.99,0.0,289.99,West,Net Banking
+ORD-10518,2026-06-01,CUST-1185,Myra Malhotra,myra.malhotra1185@retailmail.com,Jaipur,2025-09-05,PROD-506,Foam Muscle Recovery Roller,Sports & Fitness,3,29.99,0.0,89.97,North,Credit Card
+ORD-10837,2026-11-03,CUST-1040,Reyansh Singh,reyansh.singh1040@retailmail.com,Lucknow,2026-10-15,PROD-603,Fountain Pen Executive Gift Set,Books & Stationery,1,52.0,0.0,52.0,North,
+ORD-10589,2026-07-09,CUST-1020,Karan Chopra,karan.chopra1020@retailmail.com,Nagpur,2025-04-13,PROD-204,Slim Fit Chino Trousers,Fashion & Apparel,1,49.99,0.05,47.49,West,Cash on Delivery
+ORD-10648,2026-08-11,CUST-1100,Ira Chopra,ira.chopra1100@retailmail.com,Nagpur,2025-07-31,PROD-506,Foam Muscle Recovery Roller,Sports & Fitness,1,29.99,0.05,28.49,Central,Credit Card
+ORD-10922,07-11-2025,CUST-1155,Navya Iyer,navya.iyer1155@retailmail.com,Lucknow,2026-10-07,PROD-206,Leather Crossbody Tote Bag,Fashion & Apparel,3,115.0,0.0,345.0,North,Debit Card
+ORD-10603,2026-07-19,CUST-1049,Kabir Saxena,kabir.saxena1049@retailmail.com,Mumbai,2025-12-04,PROD-302,Stainless Steel Air Fryer 5L,Home & Kitchen,1,129.99,0.15,110.49,West,UPI
+ORD-10451,2026-04-26,CUST-1190,Yash Sharma,yash.sharma1190@retailmail.com,Pune,2025-02-05,PROD-105,4K Webcam Ultra HD,Electronics,1,119.99,0.15,101.99,West,Credit Card
+ORD-10406,2026-04-08,CUST-1037,Karan Saxena,karan.saxena1037@retailmail.com,Chennai,2026-02-16,PROD-501,Anti-Slip TPE Yoga Mat,Sports & Fitness,2,35.99,0.0,71.98,South,Net Banking
+ORD-10196,2025-11-28,CUST-1214,Vikram Patel,vikram.patel1214@retailmail.com,Bengaluru,2025-01-16,PROD-606,Ergonomic Laptop Stand Riser,Books & Stationery,2,41.99,0.1,75.58,South,Credit Card
+ORD-10355,2026-03-12,CUST-1154,,aditya.saxena1154@retailmail.com,Chandigarh,2025-10-20,PROD-303,Non-Stick Ceramic Cookware Set,Home & Kitchen,2,159.99,0.15,271.98,North,UPI
+ORD-10949,2026-11-29,CUST-1031,Meera Joshi,meera.joshi1031@retailmail.com,New Delhi,2026-10-22,PROD-205,Merino Wool Crew Sweater,Fashion & Apparel,3,74.99,0.0,224.97,North,Digital Wallet
+ORD-10396,2026-04-05,CUST-1181,Ayaan Reddy,ayaan.reddy1181@retailmail.com,Chennai,2025-06-17,PROD-406,Charcoal Detox Face Cleanser,Beauty & Personal Care,1,19.99,0.0,19.99,South,Net Banking
+ORD-10340,2026-03-04,CUST-1146,Myra Menon,myra.menon1146@retailmail.com,Bhubaneswar,2026-02-12,PROD-406,Charcoal Detox Face Cleanser,Beauty & Personal Care,1,19.99,0.05,18.99,East,Net Banking
+ORD-10723,2026-09-16,CUST-1073,Karan Bose,karan.bose1073@retailmail.com,Bhopal,2025-08-07,PROD-204,Slim Fit Chino Trousers,Fashion & Apparel,0,49.99,0.05,47.49,Central,UPI
+ORD-10041,2025-05-24,CUST-1089,Kabir Sharma,kabir.sharma1089@retailmail.com,Guwahati,2025-01-24,PROD-202,Cotton Oxford Casual Shirt,Fashion & Apparel,1,38.99,0.0,38.99,East,Digital Wallet
+ORD-10605,2026-07-21,CUST-1037,Karan Saxena,karan.saxena1037@retailmail.com,Chennai,2026-02-16,PROD-102,Smart Fitness Watch Pro,Electronics,3,199.99,0.0,599.97,South,UPI
+ORD-10570,2026-06-26,CUST-1033,Ayaan Patel,ayaan.patel1033@retailmail.com,Bengaluru,2026-02-01,PROD-301,Programmable Espresso Maker,Home & Kitchen,3,189.99,0.05,541.47,South,Debit Card
+ORD-10559,2026-06-18,CUST-1084,Pari Malhotra,pari.malhotra1084@retailmail.com,Bengaluru,2026-01-03,PROD-204,Slim Fit Chino Trousers,Fashion & Apparel,2,49.99,0.0,99.98,South,Net Banking
+ORD-10517,2026-06-01,CUST-1145,Dev Singh,dev.singh1145@retailmail.com,Patna,2026-02-19,PROD-601,Data Science & Analytics Handbook,Books & Stationery,2,45.0,0.0,90.0,,Credit Card
+ORD-10598,2026-07-14,CUST-1018,Yash Patel,yash.patel1018@retailmail.com,Kochi,2025-01-31,PROD-506,Foam Muscle Recovery Roller,Sports & Fitness,2,29.99,0.1,53.98,South,Credit Card
+ORD-10213,2025-12-13,CUST-1087,Myra Reddy,myra.reddy1087@retailmail.com,Mumbai,2025-09-16,PROD-108,27-Inch IPS Office Monitor,Electronics,2,289.99,0.0,579.98,West,Credit Card
+ORD-10003,2025-02-18,CUST-1022,Ira Kapoor,ira.kapoor1022@retailmail.com,Mumbai,2024-12-05,PROD-402,Hydrating Hyaluronic Moisturizer,Beauty & Personal Care,2,28.99,0.0,57.98,West,Debit Card
+ORD-10618,2026-07-25,CUST-1032,Pari Mehta,pari.mehta1032@retailmail.com,Guwahati,2025-09-14,PROD-205,Merino Wool Crew Sweater,Fashion & Apparel,1,74.99,0.15,63.74,East,Digital Wallet
+ORD-10432,2026-04-20,CUST-1091,Shruti Agarwal,shruti.agarwal1091@retailmail.com,Surat,2025-07-27,PROD-101,Wireless Noise-Canceling Headphones,Electronics,1,$129.99,0.05,142.49,West,Cash on Delivery
+ORD-10076,2025-07-29,CUST-1109,Ananya Verma,ananya.verma1109@retailmail.com,Surat,2025-01-28,PROD-505,Digital Jump Rope Counter,Sports & Fitness,5,18.99,0.15,80.71,West,Credit Card
+ORD-10505,2026-05-28,CUST-1185,Myra Malhotra,myra.malhotra1185@retailmail.com,Jaipur,2025-09-05,PROD-304,HEPA Smart Air Purifier,Home & Kitchen,3,174.99,0.05,498.72,North,Credit Card
+ORD-10701,2026-09-06,CUST-1100,Ira Chopra,ira.chopra1100@retailmail.com,Nagpur,2025-07-31,PROD-301,Programmable Espresso Maker,Home & Kitchen,1,189.99,,170.99,Central,UPI
+ORD-10833,2026-11-02,CUST-1026,Ira Saxena,ira.saxena1026@retailmail.com,Indore,2025-11-07,PROD-502,Adjustable Dumbbell Pair 20kg,Sports & Fitness,2,145.0,0.1,261.0,Central,Net Banking
+ORD-10620,2026-07-26,CUST-1150,Aarav Sen,aarav.sen1150@retailmail.com,Kochi,2026-02-19,PROD-604,Python for Business Intelligence,Books & Stationery,1,48.5,0.05,46.08,South,Credit Card
+ORD-10751,2026-10-01,CUST-1038,Ananya Bhat,ananya.bhat1038@retailmail.com,Chandigarh,2025-12-13,PROD-306,LED Desk Lamp with Dimmer,Home & Kitchen,1,34.99,20,27.99,North,Credit Card
+ORD-10915,2026-11-23,CUST-1037,Karan Saxena,karan.saxena1037@retailmail.com,Chennai,2026-02-16,PROD-207,Polarized Aviator Sunglasses,Fashion & Apparel,2,54.99,0.1,98.98,South,UPI
+ORD-10107,2025-09-21,CUST-1023,Nandini Menon,nandini.menon1023@retailmail.com,New Delhi,2025-09-02,PROD-207,Polarized Aviator Sunglasses,Fashion & Apparel,1,54.99,0.05,52.24,North,Debit Card
+ORD-10036,2025-05-10,CUST-1207,,karan.malhotra1207@retailmail.com,Kolkata,2025-04-27,PROD-105,4K Webcam Ultra HD,Electronics,3,119.99,0.0,359.97,East,Debit Card
+ORD-10414,2026-04-11,CUST-1145,Dev Singh,dev.singh1145@retailmail.com,Patna,2026-02-19,PROD-205,Merino Wool Crew Sweater,Fashion & Apparel,2,74.99,0.0,149.98,East,UPI
+ORD-10488,2026-05-16,CUST-1194,Arjun Das,arjun.das1194@retailmail.com,Patna,2025-08-20,PROD-506,Foam Muscle Recovery Roller,Sports & Fitness,3,29.99,0.0,89.97,East,Net Banking
+ORD-10482,2026-05-13,CUST-1150,Aarav Sen,aarav.sen1150@retailmail.com,Kochi,2026-02-19,PROD-103,USB-C Fast Charging Hub,Electronics,1,39.99,0.1,35.99, north ,UPI
+ORD-10116,2025-10-01,CUST-1128,Ananya Menon,ananya.menon1128@retailmail.com,Guwahati,2025-01-16,PROD-402,Hydrating Hyaluronic Moisturizer,Beauty & Personal Care,2,28.99,0.05,55.08,East,Credit Card
+ORD-10725,2026-09-19,CUST-1007,Reyansh Verma,reyansh.verma1007@retailmail.com,Patna,2026-01-14,PROD-306,LED Desk Lamp with Dimmer,Home & Kitchen,1,34.99,0.0,34.99,East,
+ORD-10035,2025-05-08,CUST-1078,Vihaan Joshi,vihaan.joshi1078@retailmail.com,Patna,2025-03-19,PROD-107,Ergonomic Wireless Mouse,Electronics,1,44.99,0.15,38.24,East,Debit Card
+ORD-10676,2026-08-21,CUST-1154,Aditya Saxena,aditya.saxena1154@retailmail.com,Chandigarh,2025-10-20,PROD-102,Smart Fitness Watch Pro,Electronics,1,199.99,0.0,199.99,North,Net Banking
+ORD-10243,2026-01-04,CUST-1043,Riya Malhotra,riya.malhotra1043@retailmail.com,Raipur,2025-11-13,PROD-502,Adjustable Dumbbell Pair 20kg,Sports & Fitness,1,145.0,0.0,145.0,Central,UPI
+ORD-10820,2026-10-30,CUST-1012,Siddharth Gupta,siddharth.gupta1012@retailmail.com,Kolkata,2026-10-11,PROD-108,27-Inch IPS Office Monitor,Electronics,1,289.99,0.0,289.99,East,Credit Card
+ORD-10201,2026/04/19,CUST-1191,Pari Mehta,pari.mehta1191@retailmail.com,New Delhi,2025-02-06,PROD-106,Mechanical Gaming Keyboard,Electronics,1,94.99,0.2,75.99,North,Debit Card
+ORD-10733,2026-09-24,CUST-1075,Vikram Sen,vikram.sen1075@retailmail.com,Kochi,2026-03-16,PROD-205,Merino Wool Crew Sweater,Fashion & Apparel,2,74.99,0.1,134.98,South,Net Banking
+ORD-10642,2026-08-09,CUST-1032,Pari Mehta,pari.mehta1032@retailmail.com,Guwahati,2025-09-14,PROD-303,Non-Stick Ceramic Cookware Set,Home & Kitchen,2,159.99,0.0,319.98,East,UPI
+ORD-10840,2026-11-03,CUST-1038,Ananya Bhat,ananya.bhat1038@retailmail.com,Chandigarh,2025-12-13,PROD-302,Stainless Steel Air Fryer 5L,Home & Kitchen,3,129.99,0.2,311.98,North,UPI
+ORD-10285,2026-01-24,CUST-1112,Karan Saxena,karan.saxena1112@retailmail.com,Bhopal,2026-01-02,PROD-502,Adjustable Dumbbell Pair 20kg,Sports & Fitness,1,145.0,0.1,130.5,Central,Credit Card
+ORD-10425,2026-04-17,CUST-1213,Neha Sharma,neha.sharma1213@retailmail.com,Chennai,2025-09-16,PROD-505,Digital Jump Rope Counter,Sports & Fitness,2,18.99,0.05,36.08,South,Net Banking
+ORD-10323,2026-02-16,CUST-1018,Yash Patel,yash.patel1018@retailmail.com,Kochi,2025-01-31,PROD-504,Insulated Sports Hydration Bottle,Sports & Fitness,-5,21.99,0.1,39.58,South,Debit Card
+ORD-10204,2025-12-06,CUST-1073,Karan Bose,karan.bose1073@retailmail.com,Bhopal,2025-08-07,PROD-207,Polarized Aviator Sunglasses,Fashion & Apparel,2,54.99,0.05,104.48,South,Debit Card
+ORD-10705,2026-09-09,CUST-1021,Rohan Iyer,rohan.iyer1021@retailmail.com,Surat,2025-02-06,PROD-204,Slim Fit Chino Trousers,Fashion & Apparel,4,49.99,0.0,199.96,West,Credit Card
+ORD-10125,2025-10-07,CUST-1003,Myra Joshi,myra.joshi1003@retailmail.com,Bhubaneswar,2025-09-03,PROD-204,Slim Fit Chino Trousers,Fashion & Apparel,1,49.99,0.05,47.49,East,UPI
+ORD-10435,2026-04-21,CUST-1023,Nandini Menon,nandini.menon1023@retailmail.com,New Delhi,2025-09-02,PROD-202,Cotton Oxford Casual Shirt,Fashion & Apparel,3,38.99,0.25,87.73,North,Net Banking
+ORD-10376,2026-03-22,CUST-1052,Sneha Chopra,sneha.chopra1052@retailmail.com,Hyderabad,2025-06-26,PROD-305,Memory Foam Orthopedic Pillow,Home & Kitchen,2,42.99,0.0,85.98,South,Credit Card
+ORD-10667,2026-08-19,CUST-1117,,karan.kapoor1117@retailmail.com,Raipur,2025-04-29,PROD-307,Insulated Vacuum Flask 1L,Home & Kitchen,1,26.99,0.1,24.29,Central,Net Banking
+ORD-10284,2026-01-23,CUST-1007,Reyansh Verma,reyansh.verma1007@retailmail.com,Patna,2026-01-14,PROD-404,Organic Argan Hair Oil,Beauty & Personal Care,1,22.99,0.1,20.69,East,Credit Card
+ORD-10133,2025-10-14,CUST-1185,Myra Malhotra,myra.malhotra1185@retailmail.com,Jaipur,2025-09-05,PROD-406,Charcoal Detox Face Cleanser,Beauty & Personal Care,2,19.99,0.15,33.98,North,Credit Card
+ORD-10334,2026-02-23,CUST-1033,Ayaan Patel,ayaan.patel1033@retailmail.com,Bengaluru,2026-02-01,PROD-108,27-Inch IPS Office Monitor,Electronics,1,289.99,0.15,246.49,South,UPI
+ORD-10566,2026-06-22,CUST-1011,Aarav Patel,aarav.patel1011@retailmail.com,Chennai,2025-06-27,PROD-605,Desk Organizer Bamboo Caddy,Books & Stationery,2,31.99,0.05,60.78,South,UPI
+ORD-10046,2025-05-30,CUST-1161,Kiara Kapoor,kiara.kapoor1161@retailmail.com,Surat,2025-04-10,PROD-503,Resistance Bands 5-Pack Set,Sports & Fitness,1,-19.5,0.0,24.99,West,Net Banking
+ORD-10176,2025-11-14,CUST-1204,Priya Nair,priya.nair1204@retailmail.com,Kolkata,2025-01-16,PROD-303,Non-Stick Ceramic Cookware Set,Home & Kitchen,2,159.99,0.05,303.98,East,UPI
+ORD-10457,2026-05-01,CUST-1003,Myra Joshi,myra.joshi1003@retailmail.com,Bhubaneswar,2025-09-03,PROD-205,Merino Wool Crew Sweater,Fashion & Apparel,2,74.99,0.0,149.98,East,UPI
+ORD-10187,2025-11-22,CUST-1184,Riya Verma,riya.verma1184@retailmail.com,Pune,2025-07-16,PROD-605,Desk Organizer Bamboo Caddy,Books & Stationery,1,31.99,0.05,30.39,East,Credit Card
+ORD-10429,2026-04-19,CUST-1171,Rohan Sen,rohan.sen1171@retailmail.com,Bhubaneswar,2025-03-13,PROD-202,Cotton Oxford Casual Shirt,Fashion & Apparel,1,38.99,0.0,38.99,,Net Banking
+ORD-10656,2026-08-16,CUST-1163,Neha Menon,neha.menon1163@retailmail.com,Surat,2025-11-19,PROD-206,Leather Crossbody Tote Bag,Fashion & Apparel,1,115.0,0.0,115.0,North,Net Banking
+ORD-10540,2026-06-08,CUST-1024,Nikhil Joshi,nikhil.joshi1024@retailmail.com,Hyderabad,2026-02-25,PROD-103,USB-C Fast Charging Hub,Electronics,2,39.99,0.05,75.98,South,UPI
+ORD-10372,2026-03-22,CUST-1209,Siddharth Iyer,siddharth.iyer1209@retailmail.com,Jaipur,2025-09-11,PROD-304,HEPA Smart Air Purifier,Home & Kitchen,2,174.99,0.2,99999.99,North,Credit Card
+ORD-10659,2026-08-17,CUST-1078,Vihaan Joshi,vihaan.joshi1078@retailmail.com,Patna,2025-03-19,PROD-107,Ergonomic Wireless Mouse,Electronics,2,44.99,0.15,76.48,East,Debit Card
+ORD-10472,2026-05-07,CUST-1127,Ananya Das,ananya.das1127@retailmail.com,Raipur,2026-03-15,PROD-302,Stainless Steel Air Fryer 5L,Home & Kitchen,2,129.99,0.0,259.98,East,Debit Card
+ORD-10627,2026-07-30,CUST-1037,Karan Saxena,karan.saxena1037@retailmail.com,Chennai,2026-02-16,PROD-201,Classic Denim Jacket,Fashion & Apparel,2,69.99,0.15,118.98,South,Credit Card
+ORD-10693,2026-09-01,CUST-1089,Kabir Sharma,kabir.sharma1089@retailmail.com,Guwahati,2025-01-24,PROD-404,Organic Argan Hair Oil,Beauty & Personal Care,1,22.99,,20.69,East,Credit Card
+ORD-10269,2026-01-17,CUST-1025,Myra Malhotra,myra.malhotra1025@retailmail.com,Pune,2025-07-13,PROD-502,Adjustable Dumbbell Pair 20kg,Sports & Fitness,2,145.0,0.0,290.0,West,UPI
+ORD-10731,2026-09-24,CUST-1005,Karan Gupta,karan.gupta1005@retailmail.com,New Delhi,2025-11-03,PROD-405,Electric Sonic Toothbrush,Beauty & Personal Care,1,58.99,0.0,58.99,North,Cash on Delivery
+ORD-10362,2026-03-15,CUST-1179,Arjun Agarwal,arjun.agarwal1179@retailmail.com,Patna,2025-10-29,PROD-603,Fountain Pen Executive Gift Set,Books & Stationery,1,52.0,0.1,46.8,East,Debit Card
+ORD-10342,2026-03-05,CUST-1007,Reyansh Verma,reyansh.verma1007@retailmail.com,Patna,2026-01-14,PROD-108,27-Inch IPS Office Monitor,Electronics,1,289.99,0.0,289.99,East,Credit Card
+ORD-10607,2026-07-21,CUST-1169,Krishna Agarwal,krishna.agarwal1169@retailmail.com,New Delhi,2025-05-08,PROD-401,Vitamin C Brightening Serum,Beauty & Personal Care,1,32.99,0.1,29.69,North,Credit Card
+ORD-10261,2026-01-15,CUST-1068,Rohan Bose,rohan.bose1068@retailmail.com,Chandigarh,2025-02-16,PROD-206,Leather Crossbody Tote Bag,Fashion & Apparel,2,115.0,0.05,218.5,North,UPI
+ORD-10874,2026-11-14,CUST-1026,,ira.saxena1026@retailmail.com,Indore,2025-11-07,PROD-301,Programmable Espresso Maker,Home & Kitchen,2,189.99,0.0,379.98,Central,UPI
+ORD-10067,2025-07-16,CUST-1189,Aadhya Menon,aadhya.menon1189@retailmail.com,Chennai,2025-05-18,PROD-205,Merino Wool Crew Sweater,Fashion & Apparel,1,74.99,0.15,63.74,South,Credit Card
+ORD-10926,2026-11-25,CUST-1019,Myra Menon,myra.menon1019@retailmail.com,Indore,2025-10-14,PROD-207,Polarized Aviator Sunglasses,Fashion & Apparel,1,54.99,0.0,54.99,Central,Debit Card
+ORD-10544,"Nov 05, 2025",CUST-1150,Aarav Sen,aarav.sen1150@retailmail.com,Kochi,2026-02-19,PROD-304,HEPA Smart Air Purifier,Home & Kitchen,2,174.99,0.0,349.98,South,Cash on Delivery
+ORD-10890,2026-11-17,CUST-1120,Dev Iyer,dev.iyer1120@retailmail.com,Hyderabad,2026-01-28,PROD-404,Organic Argan Hair Oil,Beauty & Personal Care,1,22.99,0.05,21.84,West,Net Banking
+ORD-10341,2026-03-04,CUST-1139,Navya Chauhan,navya.chauhan1139@retailmail.com,Surat,2026-02-01,PROD-302,Stainless Steel Air Fryer 5L,Home & Kitchen,2,129.99,0.0,259.98,West,Debit Card
+ORD-10804,2026-10-25,CUST-1018,Yash Patel,yash.patel1018@retailmail.com,Kochi,2025-01-31,PROD-102,Smart Fitness Watch Pro,Electronics,1,199.99,0.0,199.99,South,Cash on Delivery
+ORD-10807,2026-10-26,CUST-1057,Ira Iyer,ira.iyer1057@retailmail.com,Chennai,2026-10-02,PROD-502,Adjustable Dumbbell Pair 20kg,Sports & Fitness,1,145.0,0.05,137.75,South,Digital Wallet
+ORD-10089,2025-08-24,CUST-1052,Sneha Chopra,sneha.chopra1052@retailmail.com,Hyderabad,2025-06-26,PROD-403,Ionic Salon Hair Dryer,Beauty & Personal Care,1,64.99,0.15,55.24,South,
+ORD-10453,2026-04-28,CUST-1070,Karan Rao,karan.rao1070@retailmail.com,Raipur,2025-07-01,PROD-106,Mechanical Gaming Keyboard,Electronics,2,94.99,0.0,189.98,Central,Debit Card
+ORD-10351,2026-03-08,CUST-1169,Krishna Agarwal,krishna.agarwal1169@retailmail.com,New Delhi,2025-05-08,PROD-403,Ionic Salon Hair Dryer,Beauty & Personal Care,3,64.99,0.15,165.72,North,UPI
+ORD-10953,2026-11-29,CUST-1024,Nikhil Joshi,nikhil.joshi1024@retailmail.com,Hyderabad,2026-02-25,PROD-101,Wireless Noise-Canceling Headphones,Electronics,3,149.99,0.0,449.97,South,Debit Card
+ORD-10228,2025-12-26,CUST-1218,Vihaan Chopra,vihaan.chopra1218@retailmail.com,Jaipur,2025-07-15,PROD-606,Ergonomic Laptop Stand Riser,Books & Stationery,3,41.99,0.1,113.37,North,Digital Wallet
+ORD-10108,2025-09-21,CUST-1157,Aditya Rao,aditya.rao1157@retailmail.com,Jaipur,2025-06-02,PROD-304,HEPA Smart Air Purifier,Home & Kitchen,1,174.99,0.0,174.99,North,Debit Card
+ORD-10191,2025-11-25,CUST-1027,Ira Chopra,ira.chopra1027@retailmail.com,Chandigarh,2025-04-15,PROD-403,Ionic Salon Hair Dryer,Beauty & Personal Care,1,64.99,0.1,58.49,North,Debit Card
+ORD-10533,2026-06-06,CUST-1097,Sai Iyer,sai.iyer1097@retailmail.com,Guwahati,2025-09-11,PROD-205,Merino Wool Crew Sweater,Fashion & Apparel,1,74.99,0.0,74.99,East,Credit Card
+ORD-10055,2025-06-18,CUST-1128,Ananya Menon,ananya.menon1128@retailmail.com,Guwahati,2025-01-16,PROD-506,Foam Muscle Recovery Roller,Sports & Fitness,1,N/A,0.25,22.49,East,UPI
+ORD-10855,2026-11-08,CUST-1201,Ayaan Agarwal,ayaan.agarwal1201@retailmail.com,Bhopal,2025-07-09,PROD-402,Hydrating Hyaluronic Moisturizer,Beauty & Personal Care,1,28.99,0.05,27.54,Central,UPI
+ORD-10822,2026-10-30,CUST-1190,Yash Sharma,yash.sharma1190@retailmail.com,Pune,2025-02-05,PROD-204,Slim Fit Chino Trousers,Fashion & Apparel,2,49.99,0.1,89.98,West,Digital Wallet
+ORD-10818,2026-10-29,CUST-1156,Reyansh Kapoor,reyansh.kapoor1156@retailmail.com,Hyderabad,2026-03-08,PROD-108,27-Inch IPS Office Monitor,Electronics,3,289.99,0.0,869.97,South,UPI
+ORD-10162,2025-11-08,CUST-1109,Ananya Verma,ananya.verma1109@retailmail.com,Surat,2025-01-28,PROD-104,Bluetooth Portable Speaker,Electronics,1,79.99,0.1,71.99,West,UPI
+ORD-10840,2026-11-03,CUST-1038,Ananya Bhat,ananya.bhat1038@retailmail.com,Chandigarh,2025-12-13,PROD-301,Programmable Espresso Maker,Home & Kitchen,4,189.99,0.0,759.96,North,UPI
+ORD-10688,2026-08-28,CUST-1084,Pari Malhotra,pari.malhotra1084@retailmail.com,Bengaluru,2026-01-03,PROD-301,Programmable Espresso Maker,Home & Kitchen,1,189.99,0.0,189.99,,Cash on Delivery
+ORD-10924,2026-11-25,CUST-1220,Aadhya Chauhan,aadhya.chauhan1220@retailmail.com,Jaipur,2026-10-28,PROD-107,Ergonomic Wireless Mouse,Electronics,2,44.99,0.1,80.98,North,Debit Card
+ORD-10577,2026-07-03,CUST-1168,Yash Malhotra,yash.malhotra1168@retailmail.com,Chennai,2025-10-14,PROD-303,Non-Stick Ceramic Cookware Set,Home & Kitchen,1,159.99,0.0,159.99,South,Credit Card
+ORD-10458,2026-05-01,CUST-1173,Pari Das,pari.das1173@retailmail.com,Ahmedabad,2026-01-16,PROD-101,Wireless Noise-Canceling Headphones,Electronics,1,149.99,0.1,134.99,West,Debit Card
+ORD-10179,2025-11-15,CUST-1026,Ira Saxena,ira.saxena1026@retailmail.com,Indore,2025-11-07,PROD-501,Anti-Slip TPE Yoga Mat,Sports & Fitness,2,35.99,0.0,71.98,Central,UPI
+ORD-10719,2026-09-14,CUST-1073,Karan Bose,karan.bose1073@retailmail.com,Bhopal,2025-08-07,PROD-202,Cotton Oxford Casual Shirt,Fashion & Apparel,1,38.99,0.0,38.99,Central,Debit Card
+ORD-10187,2025-11-22,CUST-1184,Riya Verma,riya.verma1184@retailmail.com,Pune,2025-07-16,PROD-503,Resistance Bands 5-Pack Set,Sports & Fitness,1,24.99,0.0,24.99,East,Credit Card
+ORD-10164,2025-11-09,CUST-1026,Ira Saxena,ira.saxena1026@retailmail.com,Indore,2025-11-07,PROD-104,Bluetooth Portable Speaker,Electronics,-2,79.99,0.25,59.99,Central,Credit Card
+ORD-10649,2026-08-12,CUST-1186,Neha Verma,neha.verma1186@retailmail.com,Patna,2025-03-08,PROD-103,USB-C Fast Charging Hub,Electronics,1,39.99,0.0,39.99,East,UPI
+ORD-10354,2026-03-11,CUST-1142,Kabir Chauhan,kabir.chauhan1142@retailmail.com,Mumbai,2025-04-24,PROD-601,Data Science & Analytics Handbook,Books & Stationery,1,45.0,0.0,45.0,West,Net Banking
+ORD-10854,2026-11-08,CUST-1158,Meera Nair,meera.nair1158@retailmail.com,Kochi,2026-11-06,PROD-605,Desk Organizer Bamboo Caddy,Books & Stationery,2,31.99,0.15,54.38,South,Credit Card
+ORD-10634,2026-08-04,CUST-1185,Myra Malhotra,myra.malhotra1185@retailmail.com,Jaipur,2025-09-05,PROD-606,Ergonomic Laptop Stand Riser,Books & Stationery,2,41.99,0.05,79.78,North,Credit Card
+ORD-10145,2025-10-28,CUST-1048,Dev Chopra,dev.chopra1048@retailmail.com,Hyderabad,2025-07-09,PROD-107,Ergonomic Wireless Mouse,Electronics,2,44.99,0.15,76.48,Central,Credit Card
+ORD-10605,2026-07-21,CUST-1037,Karan Saxena,karan.saxena1037@retailmail.com,Chennai,2026-02-16,PROD-207,Polarized Aviator Sunglasses,Fashion & Apparel,2,54.99,0.05,104.48,South,UPI
+ORD-10476,2026-05-09,CUST-1202,Kiara Bhat,kiara.bhat1202@retailmail.com,Surat,2025-06-23,PROD-501,Anti-Slip TPE Yoga Mat,Sports & Fitness,3,35.99,0.1,97.17,West,Credit Card
+ORD-10733,2026-09-24,CUST-1075,Vikram Sen,vikram.sen1075@retailmail.com,Kochi,2026-03-16,PROD-206,Leather Crossbody Tote Bag,Fashion & Apparel,2,115.0,0.15,195.5,South,Net Banking
+ORD-10949,invalid-date,CUST-1031,Meera Joshi,meera.joshi1031@retailmail.com,New Delhi,2026-10-22,PROD-202,Cotton Oxford Casual Shirt,Fashion & Apparel,1,38.99,0.2,31.19,North,Digital Wallet
+ORD-10838,2026-11-03,CUST-1018,Yash Patel,yash.patel1018@retailmail.com,Kochi,2025-01-31,PROD-505,Digital Jump Rope Counter,Sports & Fitness,2,18.99,0.1,34.18,South,UPI
+ORD-10943,2026-11-28,CUST-1173,Pari Das,pari.das1173@retailmail.com,Ahmedabad,2026-01-16,PROD-102,Smart Fitness Watch Pro,Electronics,2,199.99,0.2,319.98,West,Debit Card
+ORD-10886,2026-11-17,CUST-1147,Aditya Rao,aditya.rao1147@retailmail.com,Guwahati,2025-06-16,PROD-102,Smart Fitness Watch Pro,Electronics,1,199.99,0.0,199.99,East,Cash on Delivery
+ORD-10102,2025-09-15,CUST-1077,Vivaan Patel,vivaan.patel1077@retailmail.com,Bhubaneswar,2025-07-25,PROD-204,Slim Fit Chino Trousers,Fashion & Apparel,1,49.99,0.05,47.49,East,UPI
+ORD-10876,2026-11-14,CUST-1035,Ira Malhotra,ira.malhotra1035@retailmail.com,Jaipur,2025-03-18,PROD-206,Leather Crossbody Tote Bag,Fashion & Apparel,2,115.0,0.1,207.0,North,Debit Card
+ORD-10651,2026-08-13,CUST-1156,Reyansh Kapoor,reyansh.kapoor1156@retailmail.com,Hyderabad,2026-03-08,PROD-105,4K Webcam Ultra HD,Electronics,3,119.99,0.05,341.97,South,Net Banking
+ORD-10293,2026-01-27,CUST-1100,Ira Chopra,ira.chopra1100@retailmail.com,Nagpur,2025-07-31,PROD-504,Insulated Sports Hydration Bottle,Sports & Fitness,2,21.99,0.05,41.78,Central,Credit Card
+ORD-10781,2026-10-14,CUST-1208,Ira Malhotra,ira.malhotra1208@retailmail.com,Chandigarh,2026-10-10,PROD-503,Resistance Bands 5-Pack Set,Sports & Fitness,1,24.99,0.2,19.99,North,Credit Card
+ORD-10043,2025-05-26,CUST-1170,Aditya Menon,aditya.menon1170@retailmail.com,Pune,2025-01-16,PROD-307,Insulated Vacuum Flask 1L,Home & Kitchen,3,26.99,0.25,60.73,West,Debit Card
+ORD-10301,2026-02-02,CUST-1205,Sai Bhat,sai.bhat1205@retailmail.com,Jaipur,2026-01-20,PROD-207,Polarized Aviator Sunglasses,Fashion & Apparel,3,54.99,0.1,148.47,North,UPI
+ORD-10632,2026-08-02,CUST-1027,Ira Chopra,ira.chopra1027@retailmail.com,Chandigarh,2025-04-15,PROD-108,27-Inch IPS Office Monitor,Electronics,1,289.99,0.0,289.99,North,Credit Card
+ORD-10663,2026-08-18,CUST-1168,Yash Malhotra,yash.malhotra1168@retailmail.com,Chennai,2025-10-14,PROD-306,LED Desk Lamp with Dimmer,Home & Kitchen,4,34.99,0.1,125.96,South,Cash on Delivery
+ORD-10106,2025-09-20,CUST-1135,Aadhya Joshi,aadhya.joshi1135@retailmail.com,Bhopal,2025-04-27,PROD-404,Organic Argan Hair Oil,Beauty & Personal Care,2,22.99,0.05,43.68,East,UPI
+ORD-10194,2025-11-28,CUST-1190,Yash Sharma,yash.sharma1190@retailmail.com,Pune,2025-02-05,PROD-404,Organic Argan Hair Oil,Beauty & Personal Care,1,22.99,0.1,20.69,West,UPI
+ORD-10726,2026-09-21,CUST-1124,Tanvi Kapoor,tanvi.kapoor1124@retailmail.com,New Delhi,2026-03-01,PROD-103,USB-C Fast Charging Hub,Electronics,2,39.99,0.0,79.98,North,UPI
+ORD-10585,2026-07-08,CUST-1005,Karan Gupta,karan.gupta1005@retailmail.com,New Delhi,2025-11-03,PROD-403,Ionic Salon Hair Dryer,Beauty & Personal Care,1,64.99,0.15,55.24,North,UPI
+ORD-10040,2025-05-23,CUST-1068,Rohan Bose,rohan.bose1068@retailmail.com,Chandigarh,2025-02-16,PROD-601,Data Science & Analytics Handbook,Books & Stationery,1,45.0,0.1,40.5,North,UPI
+ORD-10747,2026-09-29,CUST-1185,Myra Malhotra,myra.malhotra1185@retailmail.com,Jaipur,2025-09-05,PROD-207,Polarized Aviator Sunglasses,Fashion & Apparel,2,54.99,0.0,109.98,North,Debit Card
+ORD-10219,2025-12-21,CUST-1168,Yash Malhotra,yash.malhotra1168@retailmail.com,Chennai,2025-10-14,PROD-106,Mechanical Gaming Keyboard,Electronics,2,94.99,0.15,161.48,West,Debit Card
+ORD-10048,2025-06-10,CUST-1137,Ira Bose,ira.bose1137@retailmail.com,Lucknow,2025-01-17,PROD-604,Python for Business Intelligence,Books & Stationery,1,48.5,0.1,43.65,North,Credit Card
+ORD-10757,2026-10-04,CUST-1211,Maya Saxena,maya.saxena1211@retailmail.com,Indore,2025-10-08,PROD-605,Desk Organizer Bamboo Caddy,Books & Stationery,4,31.99,0.15,108.77,Central,Debit Card
+ORD-10352,2026-03-10,CUST-1070,Karan Rao,karan.rao1070@retailmail.com,Raipur,2025-07-01,PROD-107,Ergonomic Wireless Mouse,Electronics,3,44.99,0.2,107.98,Central,Debit Card
+ORD-10033,2025-05-05,CUST-1066,Riya Chauhan,riya.chauhan1066@retailmail.com,Bhubaneswar,2025-04-20,PROD-401,Vitamin C Brightening Serum,Beauty & Personal Care,2,32.99,0.05,62.68,South,Cash on Delivery
+ORD-10142,2025-10-25,CUST-1199,Riya Saxena,riya.saxena1199@retailmail.com,Nagpur,2025-06-14,PROD-506,Foam Muscle Recovery Roller,Sports & Fitness,3,29.99,0.0,89.97,Central,Net Banking
+ORD-10298,2026-01-29,CUST-1044,Kabir Sharma,kabir.sharma1044@retailmail.com,Jaipur,2025-03-02,PROD-505,Digital Jump Rope Counter,Sports & Fitness,1,18.99,0.0,18.99,North,UPI
+ORD-10843,2026-11-04,CUST-1037,Karan Saxena,karan.saxena1037@retailmail.com,Chennai,2026-02-16,PROD-203,Running Sneakers AirFlex,Fashion & Apparel,2,89.99,0.15,152.98,South,UPI
+ORD-10505,2026-05-28,CUST-1185,Myra Malhotra,myra.malhotra1185@retailmail.com,Jaipur,2025-09-05,PROD-103,USB-C Fast Charging Hub,Electronics,1,39.99,0.0,39.99,North,Credit Card
+ORD-10885,2026-11-17,CUST-1020,Karan Chopra,karan.chopra1020@retailmail.com,Nagpur,2025-04-13,PROD-501,Anti-Slip TPE Yoga Mat,Sports & Fitness,2,35.99,0.05,68.38,Central,Debit Card
+ORD-10706,2026-09-09,CUST-1037,Karan Saxena,karan.saxena1037@retailmail.com,Chennai,2026-02-16,PROD-206,Leather Crossbody Tote Bag,Fashion & Apparel,1,115.0,0.0,115.0,South,Credit Card
+ORD-10859,2026-11-09,CUST-1038,Ananya Bhat,ananya.bhat1038@retailmail.com,Chandigarh,2025-12-13,PROD-107,Ergonomic Wireless Mouse,Electronics,2,44.99,0.1,80.98,North,UPI
+ORD-10607,2026-07-21,CUST-1169,Krishna Agarwal,krishna.agarwal1169@retailmail.com,New Delhi,2025-05-08,PROD-206,Leather Crossbody Tote Bag,Fashion & Apparel,1,115.0,0.05,109.25,North,Credit Card
+ORD-10263,2026-01-15,CUST-1211,Maya Saxena,maya.saxena1211@retailmail.com,Indore,2025-10-08,PROD-201,Classic Denim Jacket,Fashion & Apparel,1,69.99,0.15,59.49,Central,Digital Wallet
+ORD-10614,2026-07-24,CUST-1084,Pari Malhotra,pari.malhotra1084@retailmail.com,Bengaluru,2026-01-03,PROD-605,Desk Organizer Bamboo Caddy,Books & Stationery,1,31.99,0.0,31.99,South,Debit Card
+ORD-10075,2025-07-27,CUST-1066,Riya Chauhan,riya.chauhan1066@retailmail.com,Bhubaneswar,2025-04-20,PROD-404,Organic Argan Hair Oil,Beauty & Personal Care,2,22.99,0.0,45.98,North,Cash on Delivery
+ORD-10605,2026-07-21,CUST-1037,Karan Saxena,karan.saxena1037@retailmail.com,Chennai,2026-02-16,PROD-102,Smart Fitness Watch Pro,Electronics,3,199.99,0.0,599.97,South,UPI

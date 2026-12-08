@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}About Project{% endblock %}
+{% block page_heading %}About RetailPulse BI{% endblock %}
+{% block page_subheading %}System Architecture, Relational Database Schema, Data Engineering &amp; Machine Learning Pipeline{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="analytics-card p-4 mb-4">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="brand-icon" style="width:48px;height:48px;"><i class="bi bi-bar-chart-line-fill"></i></div>
+        <div>
+          <h4 class="fw-bold mb-0">RETAIL SALES AND CUSTOMER BEHAVIOR ANALYSIS</h4>
+          <small class="text-muted-custom">Full-Stack Python / Flask / MySQL / Scikit-Learn Business Intelligence System</small>
+        </div>
+      </div>
+      <p class="mb-3">
+        <strong>Project Objective:</strong> RetailPulse BI is an industry-grade retail analytics platform built to help
+        businesses analyze sales performance, decode customer purchasing behavior, monitor product demand, clean raw
+        CSV/Excel datasets, segment customers via K-Means clustering, and forecast future monthly revenue.
+      </p>
+
+      <h6 class="fw-bold mt-4 mb-2">Core Modules Implemented</h6>
+      <div class="row g-2 small">
+        <div class="col-md-6"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Module 1:</strong> Secure Admin Login, Registration &amp; Session Auth</div>
+        <div class="col-md-6"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Module 2:</strong> Executive KPI Dashboard &amp; Live MySQL Charts</div>
+        <div class="col-md-6"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Module 3:</strong> Daily / Weekly / Monthly / Yearly Sales Analysis</div>
+        <div class="col-md-6"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Module 4:</strong> Customer Loyalty, RFM Scoring &amp; CLV Estimation</div>
+        <div class="col-md-6"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Module 5:</strong> CSV/Excel Upload &amp; Automated Data Cleaning Studio</div>
+        <div class="col-md-6"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Module 6:</strong> Product Demand, Pareto &amp; Multi-SKU Benchmarking</div>
+        <div class="col-md-6"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Module 7:</strong> K-Means Segmentation &amp; Sales Forecasting (ML)</div>
+        <div class="col-md-6"><i class="bi bi-check-circle-fill text-primary me-2"></i><strong>Module 8 &amp; 9:</strong> Dynamic SQL Filters &amp; CSV/PDF Executive Reports</div>
+      </div>
+    </div>
+
+    <div class="analytics-card p-4">
+      <h5 class="fw-bold mb-3">Relational MySQL Database Design (3NF)</h5>
+      <div class="row g-3 small">
+        <div class="col-md-6">
+          <div class="p-3 rounded-3 border h-100" style="background:var(--bg-surface-alt);">
+            <div class="fw-bold text-primary mb-1"><i class="bi bi-table me-1"></i>1. Customers</div>
+            <ul class="mb-0 ps-3 font-mono">
+              <li>customer_id (PK)</li>
+              <li>customer_name (NOT NULL)</li>
+              <li>email (UNIQUE, NOT NULL)</li>
+              <li>city (NOT NULL, INDEX)</li>
+              <li>registration_date (DATE)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-3 rounded-3 border h-100" style="background:var(--bg-surface-alt);">
+            <div class="fw-bold text-primary mb-1"><i class="bi bi-table me-1"></i>2. Products</div>
+            <ul class="mb-0 ps-3 font-mono">
+              <li>product_id (PK)</li>
+              <li>product_name (NOT NULL)</li>
+              <li>category (NOT NULL, INDEX)</li>
+              <li>unit_price (DECIMAL, CHECK &ge; 0)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-3 rounded-3 border h-100" style="background:var(--bg-surface-alt);">
+            <div class="fw-bold text-primary mb-1"><i class="bi bi-table me-1"></i>3. Orders</div>
+            <ul class="mb-0 ps-3 font-mono">
+              <li>order_id (PK)</li>
+              <li>customer_id (FK &rarr; Customers)</li>
+              <li>order_date (DATE, INDEX)</li>
+              <li>payment_method (INDEX)</li>
+              <li>region (INDEX)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-3 rounded-3 border h-100" style="background:var(--bg-surface-alt);">
+            <div class="fw-bold text-primary mb-1"><i class="bi bi-table me-1"></i>4. OrderItems</div>
+            <ul class="mb-0 ps-3 font-mono">
+              <li>item_id (PK, AUTO_INCREMENT)</li>
+              <li>order_id (FK &rarr; Orders)</li>
+              <li>product_id (FK &rarr; Products)</li>
+              <li>quantity (INT, CHECK &gt; 0)</li>
+              <li>unit_price, discount (0..1)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="analytics-card p-4 mb-4">
+      <h5 class="fw-bold mb-3">Technology Stack</h5>
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <span class="badge badge-soft-blue px-3 py-2">Python 3</span>
+        <span class="badge badge-soft-purple px-3 py-2">Flask</span>
+        <span class="badge badge-soft-green px-3 py-2">MySQL 8.0</span>
+        <span class="badge badge-soft-blue px-3 py-2">Pandas &amp; NumPy</span>
+        <span class="badge badge-soft-purple px-3 py-2">Scikit-Learn</span>
+        <span class="badge badge-soft-amber px-3 py-2">Plotly.js</span>
+        <span class="badge badge-soft-blue px-3 py-2">Matplotlib</span>
+        <span class="badge badge-soft-purple px-3 py-2">Bootstrap 5</span>
+        <span class="badge badge-soft-green px-3 py-2">ReportLab PDF</span>
+      </div>
+      <hr />
+      <h6 class="fw-bold mb-2">Machine Learning Methodology</h6>
+      <p class="small text-muted-custom mb-2">
+        <strong>K-Means Clustering:</strong> Customer RFM features (Recency, Frequency, Monetary) are standardized with
+        <code>StandardScaler</code> and partitioned into 4 clusters validated via Silhouette Score and Elbow Inertia.
+      </p>
+      <p class="small text-muted-custom mb-0">
+        <strong>Sales Forecasting:</strong> Monthly revenue series are modeled with <code>Ridge</code> regression over
+        linear trend + Fourier seasonal harmonics, outputting 95% prediction intervals and MAE/RMSE/MAPE/R&sup2; diagnostics.
+      </p>
+    </div>
+
+    <div class="analytics-card p-4">
+      <h6 class="fw-bold mb-2">Dataset Summary</h6>
+      <p class="small text-muted-custom mb-3">
+        Pre-loaded with 1,686 consistent retail line-item transactions across 960 orders, 220 customers, and 40 products
+        spanning 24 months, plus a messy dataset for demonstrating automated Data Cleaning.
+      </p>
+      <a href="{{ url_for('reports') }}" class="btn btn-gradient btn-sm w-100">
+        <i class="bi bi-file-earmark-arrow-down me-1"></i>Go to Reports &amp; Datasets
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
